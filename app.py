@@ -1,6 +1,6 @@
 import io
 import base64
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
@@ -8,6 +8,8 @@ import numpy as np
 import plotly.express as px
 import streamlit as st
 from PIL import Image, ImageDraw, ImageOps
+
+MYANMAR_TIMEZONE = timezone(timedelta(hours=6, minutes=30))
 
 try:
     import tensorflow as tf
@@ -707,6 +709,7 @@ def main():
         st.session_state["analysis_image_name"] = uploaded_file.name
         st.session_state["analysis_image_size"] = uploaded_file.size
         st.session_state["analysis_cultivar"] = cultivar
+        st.session_state["analysis_timestamp"] = datetime.now(MYANMAR_TIMEZONE)
 
     if not st.session_state.get("show_results", False):
         st.info("ပြောင်းမျိုးအမည်ရွေးချယ်ပြီး ပြောင်းရွက်ပုံတင်ကာ “စစ်ဆေးရန်” ကို နှိပ်ပါ။")
@@ -753,8 +756,9 @@ def main():
             unsafe_allow_html=True,
         )
 
+        inspection_timestamp = st.session_state["analysis_timestamp"]
         st.markdown(
-            f'<div class="cl-metric-box"><div style="font-size:12px;color:#434655;">စစ်ဆေးချိန်</div><div class="cl-mono" style="font-weight:600;">{datetime.now().strftime("%I:%M %p")}</div></div>',
+            f'<div class="cl-metric-box"><div style="font-size:12px;color:#434655;">စစ်ဆေးသည့်နေ့</div><div class="cl-mono" style="font-weight:600;">{inspection_timestamp.strftime("%Y-%m-%d")}</div><div style="font-size:12px;color:#434655;margin-top:6px;">စစ်ဆေးချိန် (မြန်မာစံတော်ချိန်)</div><div class="cl-mono" style="font-weight:600;">{inspection_timestamp.strftime("%H:%M")}</div></div>',
             unsafe_allow_html=True,
         )
 
