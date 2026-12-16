@@ -916,21 +916,65 @@ if "banner_message" not in st.session_state:
 # =========================
 # MAIN APPLICATION
 # =========================
+def select_crop(crop_name: str) -> None:
+    st.session_state["canopylens_crop_selector"] = crop_name
+
+
 def main():
     inject_custom_css()
 
-    # CANOPYLENS MULTI-CROP SELECTOR
-    # Existing Corn analysis code below remains unchanged.
-    crop_option_labels = {
-        "ပြောင်း (Corn)": "🌽 ပြောင်း (Corn)",
-        "ခရမ်းချဉ်သီး (Tomato)": "🍅 ခရမ်းချဉ်သီး (Tomato)",
-    }
-    crop_choice = st.selectbox(
-        "စစ်ဆေးမည့် သီးနှံကို ရွေးချယ်ပါ",
-        list(crop_option_labels),
-        format_func=lambda choice: crop_option_labels[choice],
-        key="canopylens_crop_selector",
-    )
+    if "canopylens_crop_selector" not in st.session_state:
+        st.session_state["canopylens_crop_selector"] = "ပြောင်း (Corn)"
+    crop_choice = st.session_state["canopylens_crop_selector"]
+
+    st.subheader("စစ်ဆေးမည့် သီးနှံကို ရွေးချယ်ပါ")
+    corn_col, tomato_col = st.columns(2, gap="large")
+    with corn_col:
+        with st.container(border=True):
+            corn_image_path = BASE_DIR / "cornfield_background.png"
+            if corn_image_path.is_file():
+                st.image(
+                    str(corn_image_path),
+                    caption="ပြောင်းဖူး (Corn)",
+                    width="stretch",
+                )
+            else:
+                st.warning(f"ပြောင်းဖူးပုံ မတွေ့ပါ: {corn_image_path}")
+            st.button(
+                "✓ ပြောင်းဖူးရွေးချယ်ထားသည်"
+                if crop_choice == "ပြောင်း (Corn)"
+                else "ပြောင်းဖူးကို ရွေးချယ်ရန်",
+                key="select_corn_crop",
+                type="primary" if crop_choice == "ပြောင်း (Corn)" else "secondary",
+                use_container_width=True,
+                on_click=select_crop,
+                args=("ပြောင်း (Corn)",),
+            )
+
+    with tomato_col:
+        with st.container(border=True):
+            tomato_image_path = BASE_DIR / "Tomato.jfif"
+            if tomato_image_path.is_file():
+                st.image(
+                    str(tomato_image_path),
+                    caption="ခရမ်းချဉ်သီး (Tomato)",
+                    width="stretch",
+                )
+            else:
+                st.warning(f"ခရမ်းချဉ်သီးပုံ မတွေ့ပါ: {tomato_image_path}")
+            st.button(
+                "✓ ခရမ်းချဉ်သီးရွေးချယ်ထားသည်"
+                if crop_choice == "ခရမ်းချဉ်သီး (Tomato)"
+                else "ခရမ်းချဉ်သီးကို ရွေးချယ်ရန်",
+                key="select_tomato_crop",
+                type="primary"
+                if crop_choice == "ခရမ်းချဉ်သီး (Tomato)"
+                else "secondary",
+                use_container_width=True,
+                on_click=select_crop,
+                args=("ခရမ်းချဉ်သီး (Tomato)",),
+            )
+
     if crop_choice == "ခရမ်းချဉ်သီး (Tomato)":
         inject_tomato_background()
         render_tomato_prediction_page()
