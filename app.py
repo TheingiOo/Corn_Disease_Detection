@@ -20,7 +20,7 @@ except ImportError:
 # PAGE CONFIG
 # =========================
 st.set_page_config(
-    page_title="ပြောင်းပင်ရောဂါ စစ်ဆေးခြင်းနှင့် ကုသရန် အကြံပြုချက်များ",
+    page_title="ပြောင်းပင်ရောဂါ နှင့် ပဲတီစိမ်းပင်ရောဂါ စစ်ဆေးခြင်းနှင့် ကုသရန် အကြံပြုချက်များ",
     page_icon="🌱",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -657,9 +657,14 @@ def main():
 
     # CANOPYLENS MULTI-CROP SELECTOR
     # Existing Corn analysis code below remains unchanged.
+    crop_option_labels = {
+        "ပြောင်း (Corn)": "🌽 ပြောင်း (Corn)",
+        "ပဲတီစိမ်း (Mung Bean)": "🫘 ပဲတီစိမ်း (Mung Bean)",
+    }
     crop_choice = st.selectbox(
         "စစ်ဆေးမည့် သီးနှံကို ရွေးချယ်ပါ",
-        ["ပြောင်း (Corn)", "ပဲတီစိမ်း (Mung Bean)", "စပါး (Rice)"],
+        list(crop_option_labels),
+        format_func=lambda choice: crop_option_labels[choice],
         key="canopylens_crop_selector",
     )
     if crop_choice != "ပြောင်း (Corn)":
@@ -668,11 +673,6 @@ def main():
                 "name": "Mung Bean",
                 "classes": ["Healthy", "Cercospora Leaf Spot", "Powdery Mildew", "Rust", "Anthracnose"],
                 "model": "models/mungbean_disease_model.keras",
-            },
-            "စပါး (Rice)": {
-                "name": "Rice",
-                "classes": ["Healthy", "Bacterial Leaf Blight", "Brown Spot", "Leaf Blast", "Leaf Smut"],
-                "model": "models/rice_disease_model.keras",
             },
         }[crop_choice]
         st.markdown(
