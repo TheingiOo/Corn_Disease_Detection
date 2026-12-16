@@ -57,6 +57,8 @@ TOMATO_DISPLAY_NAMES = {
     "Tomato___healthy": "ကျန်းမာသော အရွက်",
 }
 
+TOMATO_AWBA_CROP_GUIDE_URL = "https://myanmaawba.com/crop/tomato/"
+
 TOMATO_MANAGEMENT_GUIDANCE = {
     "Tomato___Bacterial_spot": {
         "english_name": "Bacterial spot",
@@ -65,7 +67,26 @@ TOMATO_MANAGEMENT_GUIDANCE = {
             "အရွက်စိုနေချိန် ကိုင်တွယ်ခြင်းကို ရှောင်ပြီး ရေဖျန်းရာတွင် အရွက်မစိုစေရန် ဂရုစိုက်ပါ။",
             "ရောဂါကင်းသော မျိုးစေ့နှင့် ပျိုးပင်ကို အသုံးပြုပြီး သီးနှံလှည့်စိုက်ပါ။",
         ],
-        "chemical_status": "not_verified",
+        "chemical_status": "awba",
+        "medicines": [
+            (
+                "ဘီလီယံ ၂၀ WP (Bismerthiazol 20%)",
+                "ခရမ်းချဉ်သီးလမ်းညွှန်တွင် ၁၀၀ ဂရမ်/ပုံး၊ ထုတ်ကုန်စာမျက်နှာတွင် "
+                "ရေ ၂၀ လီတာလျှင် ၁၀၀–၁၂၀ ဂရမ် (တစ်ဧက ၁,၀၀၀–၁,၂၀၀ ဂရမ်၊ "
+                "၅–၈ ပုံး) ဟုဖော်ပြထားသည်။",
+                "https://myanmaawba.com/product/billion/",
+            ),
+            (
+                "ကျူပရောက်ဆက်",
+                "ခရမ်းချဉ်သီးလမ်းညွှန်တွင် ၅၀ စီစီ/ပုံး ဟုဖော်ပြထားသည်။",
+                TOMATO_AWBA_CROP_GUIDE_URL,
+            ),
+        ],
+        "medicine_note": (
+            "Myanma Awba လမ်းညွှန်တွင် ဆေးနှစ်မျိုးကို အလှည့်ကျသုံးရန် ဖော်ပြထားသော်လည်း "
+            "ကြားကာလနှင့် ကျူပရောက်ဆက်၏ သီးခြားထုတ်ကုန်အညွှန်းကို မတွေ့ရပါ။ "
+            "ဆေးဘူးအညွှန်းအတိုင်းသာ လိုက်နာပါ။"
+        ),
     },
     "Tomato___Early_blight": {
         "english_name": "Early blight",
@@ -74,7 +95,23 @@ TOMATO_MANAGEMENT_GUIDANCE = {
             "မြေဖုံးပစ္စည်းအသုံးပြုပြီး အရွက်ပေါ်သို့ မြေစင်ခြင်းနှင့် အရွက်စိုခြင်းကို လျှော့ချပါ။",
             "ခရမ်းချဉ်သီးမဟုတ်သော သီးနှံများနှင့် လှည့်စိုက်ပါ။",
         ],
-        "chemical_status": "not_verified",
+        "chemical_status": "awba",
+        "medicines": [
+            (
+                "ယူနတီ (Azoxystrobin 20% + Difenoconazole 12.5%)",
+                "ရေ ၂၀ လီတာလျှင် ၂၀ စီစီ။",
+                "https://myanmaawba.com/product/unity/",
+            ),
+            (
+                "သြဘာစွယ်စုံ (၁) (Chlorothalonil 45% + Hexaconazole 3.5% + Cymoxanil 6.5%)",
+                "ရေ ၂၀ လီတာလျှင် ၅၀ စီစီ။",
+                "https://myanmaawba.com/product/swalsone/",
+            ),
+        ],
+        "medicine_note": (
+            "Myanma Awba ခရမ်းချဉ်သီးလမ်းညွှန်အရ ၇ ရက်ခြား တစ်မျိုးစီ အလှည့်ကျဖျန်းရန် "
+            "ဖော်ပြထားသည်။ ဆေးနှစ်မျိုးကို တစ်ပုံးတည်းတွင် ရောမဖျန်းပါနှင့်။"
+        ),
     },
     "Tomato___Late_blight": {
         "english_name": "Late blight",
@@ -83,7 +120,30 @@ TOMATO_MANAGEMENT_GUIDANCE = {
             "စိုထိုင်းဆနှင့် အရွက်စိုချိန်ကို လျှော့ချပြီး လေဝင်လေထွက်ကောင်းအောင် စီမံပါ။",
             "လျင်မြန်စွာ ပျံ့နှံ့နိုင်သောကြောင့် ဒေသခံ စိုက်ပျိုးရေးပညာရှင်ထံ အမြန်ပြသပါ။",
         ],
-        "chemical_status": "not_verified",
+        "chemical_status": "awba",
+        "medicines": [
+            (
+                "ပရိုပါ (Propamocarb hydrochloride 72%)",
+                "ရေ ၂၀ လီတာလျှင် ၅၀ စီစီ။",
+                "https://myanmaawba.com/product/proper/",
+            ),
+            (
+                "အိန်ဂျယ်လ် (Dimethomorph 50%)",
+                "ရေ ၂၀ လီတာလျှင် ၄၀ ဂရမ်။",
+                "https://myanmaawba.com/product/angel/",
+            ),
+            (
+                "မန်ကိုမဂ် (Mancozeb 80%)",
+                "ခရမ်းချဉ်သီးလမ်းညွှန်တွင် တစ်ပုံးလျှင် ၆၀ ဂရမ်ထည့်ရန် ဖော်ပြထားသည်။",
+                "https://myanmaawba.com/product/%e1%80%99%e1%80%94%e1%80%ba%e1%80%80%e1%80%ad%e1%80%af%e1%80%99%e1%80%80%e1%80%ba-mancomag/",
+            ),
+        ],
+        "medicine_note": (
+            "Myanma Awba ခရမ်းချဉ်သီးလမ်းညွှန်အရ ပရိုပါနှင့် အိန်ဂျယ်လ်ကို အလှည့်ကျသုံးပြီး "
+            "ဖျန်းတိုင်း မန်ကိုမဂ်ထည့်ရန် ဖော်ပြထားသည်။ မန်ကိုမဂ်ထုတ်ကုန်စာမျက်နှာတွင် "
+            "တစ်ပုံးချင်းနှုန်းမဖော်ပြထားသဖြင့် ထုတ်ကုန်အညွှန်းကို အရင်အတည်ပြုပါ။ "
+            "အညွှန်းတွင် ခွင့်ပြုမှသာ ဆေးများကို ရောစပ်ပါ။"
+        ),
     },
     "Tomato___Leaf_Mold": {
         "english_name": "Leaf mold",
@@ -99,7 +159,23 @@ TOMATO_MANAGEMENT_GUIDANCE = {
             "ရောဂါကျအရွက်များနှင့် အပင်အကြွင်းအကျန်များကို ဖယ်ရှားပါ။",
             "အရွက်ပေါ်သို့ မြေစင်ခြင်းနှင့် ရေစိုခြင်းကို လျှော့ချပြီး သီးနှံလှည့်စိုက်ပါ။",
         ],
-        "chemical_status": "not_verified",
+        "chemical_status": "awba",
+        "medicines": [
+            (
+                "နီဗိုစူပါ ၇၅၀ WDG (Trifloxystrobin 25% + Tebuconazole 50%)",
+                "ရေ ၂၀ လီတာလျှင် ၁၀ ဂရမ်။",
+                "https://myanmaawba.com/product/nevo-super-750-wdg/",
+            ),
+            (
+                "သြဘာစွယ်စုံ (၁)",
+                "ရေ ၂၀ လီတာလျှင် ၅၀ စီစီ။",
+                "https://myanmaawba.com/product/swalsone/",
+            ),
+        ],
+        "medicine_note": (
+            "Myanma Awba ခရမ်းချဉ်သီးလမ်းညွှန်တွင် ဆေးနှစ်မျိုးကို အလှည့်ကျသုံးရန် ဖော်ပြထားသည်။ "
+            "ကြားကာလကို တိတိကျကျ မဖော်ပြထားသဖြင့် ဆေးဘူးအညွှန်းအတိုင်းသာ လိုက်နာပါ။"
+        ),
     },
     "Tomato___Spider_mites Two-spotted_spider_mite": {
         "english_name": "Two-spotted spider mite",
@@ -107,7 +183,19 @@ TOMATO_MANAGEMENT_GUIDANCE = {
             "အရွက်အောက်ဘက်ကို စစ်ဆေးပြီး ပိုးများသော အရွက်များကို ဖယ်ရှားပါ။",
             "အပင်ရေငတ်ခြင်းနှင့် ဖုန်ထူခြင်းကို လျှော့ချပြီး ဆက်လက်ကျရောက်မှုရှိမရှိ စောင့်ကြည့်ပါ။",
         ],
-        "chemical_status": "not_verified",
+        "chemical_status": "awba",
+        "medicines": [
+            (
+                "ဒီမွန် ၃.၆ EC (Abamectin 3.6%)",
+                "ခရမ်းချဉ်သီးလမ်းညွှန်တွင် ၂၀ စီစီ/ပုံး၊ ထုတ်ကုန်စာမျက်နှာတွင် "
+                "ရေ ၂၀ လီတာလျှင် ၁၀–၂၀ စီစီ ဟုဖော်ပြထားသည်။",
+                "https://myanmaawba.com/product/demon/",
+            ),
+        ],
+        "medicine_note": (
+            "ဤအမျိုးအစားသည် ရောဂါမဟုတ်ဘဲ ပင့်ကူမွှားကျရောက်မှုဖြစ်သည်။ "
+            "ပိုးရှိကြောင်း အတည်ပြုပြီးမှ ထုတ်ကုန်အညွှန်းအတိုင်းသာ အသုံးပြုပါ။"
+        ),
     },
     "Tomato___Target_Spot": {
         "english_name": "Target spot",
@@ -883,13 +971,25 @@ def render_tomato_prediction_page():
         st.markdown(f"- {action}")
 
     chemical_status = guidance["chemical_status"]
-    if chemical_status == "not_verified":
+    if chemical_status == "awba":
+        st.markdown("**Myanma Awba ခရမ်းချဉ်သီးလမ်းညွှန်အရ ဆေးအကြံပြုချက်:**")
+        for medicine_name, rate, product_url in guidance["medicines"]:
+            st.markdown(f"- [{medicine_name}]({product_url}) — {rate}")
+        st.caption(
+            f"ရင်းမြစ်: [ခရမ်းချဉ်သီးလမ်းညွှန်]({TOMATO_AWBA_CROP_GUIDE_URL})"
+        )
         st.warning(
-            "တိကျသော ဓာတုဆေးအမည်နှင့် နှုန်းထားကို မြန်မာနိုင်ငံရှိ "
-            "ခရမ်းချဉ်သီးအတွက် သက်ဆိုင်ရာ label ဖြင့် အတည်မပြုနိုင်သေးပါ။ "
-            "ခန့်မှန်း၍ ဆေးမသုံးပါနှင့်။ "
-            "[တရားဝင် PPD အချက်အလက်ကို စစ်ဆေးပါ](https://ppd.doa.gov.mm/) "
-            "သို့မဟုတ် ဒေသခံ စိုက်ပျိုးရေးပညာရှင်ထံ မေးမြန်းပါ။"
+            guidance["medicine_note"]
+            + " ဆေးမဖျန်းမီ ထုတ်ကုန်တစ်ခုချင်းစီ၏ label၊ ရောစပ်ခွင့်နှင့် "
+            "ရိတ်သိမ်းမီစောင့်ဆိုင်းရမည့်ကာလကို စစ်ဆေးပါ။"
+        )
+    elif chemical_status == "not_verified":
+        st.warning(
+            "Myanma Awba ခရမ်းချဉ်သီးလမ်းညွှန်တွင် ဤရောဂါအမျိုးအစားအတွက် "
+            "သီးသန့်ဆေးနှင့်နှုန်းထားကို မဖော်ပြထားပါ။ ဆေးအမျိုးအစားတူသည်ဟုသာယူဆပြီး "
+            "မသုံးပါနှင့်။ [လမ်းညွှန်ကိုကြည့်ရန်](%s) သို့မဟုတ် "
+            "ဒေသခံစိုက်ပျိုးရေးပညာရှင်ထံ အတည်ပြုပါ။"
+            % TOMATO_AWBA_CROP_GUIDE_URL
         )
     elif chemical_status == "viral":
         st.info(
