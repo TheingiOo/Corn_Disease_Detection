@@ -492,7 +492,8 @@ def train_crop(crop_name, overwrite=False, candidate=False):
         train_ds,
         validation_data=val_ds,
         epochs=EPOCHS,
-        callbacks=callbacks
+        callbacks=callbacks,
+        shuffle=False
     )
 
     # Save best model after restoring best weights
