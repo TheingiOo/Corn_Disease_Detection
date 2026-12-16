@@ -595,6 +595,37 @@ def inject_custom_css():
     st.markdown(css.replace("{background_data}", background_data), unsafe_allow_html=True)
 
 
+def inject_tomato_background():
+    background_path = BASE_DIR / "Tomato.jfif"
+    if not background_path.is_file():
+        st.warning(f"ခရမ်းချဉ်သီးနောက်ခံပုံ မတွေ့ပါ: {background_path}")
+        return
+
+    background_data = base64.b64encode(background_path.read_bytes()).decode("ascii")
+    css = """
+        <style>
+        .stApp {
+            background-image:
+                linear-gradient(rgba(247, 250, 242, .82), rgba(247, 250, 242, .86)),
+                url("data:image/jpeg;base64,{tomato_background_data}");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        .tomato-hero-banner {
+            background-image:
+                linear-gradient(90deg, rgba(248,252,244,.94) 0%, rgba(248,252,244,.82) 48%, rgba(248,252,244,.12) 100%),
+                url("data:image/jpeg;base64,{tomato_background_data}");
+        }
+        </style>
+        """
+    st.markdown(
+        css.replace("{tomato_background_data}", background_data),
+        unsafe_allow_html=True,
+    )
+
+
 # =========================
 # MODEL LOADING & INFERENCE
 # =========================
@@ -762,7 +793,7 @@ def predict_disease(image: Image.Image, model):
 def render_tomato_prediction_page():
     st.markdown(
         """
-        <div class="hero-banner"><div class="hero-copy">
+        <div class="hero-banner tomato-hero-banner"><div class="hero-copy">
           <div class="hero-kicker">CANOPYLENS · TOMATO</div>
           <div class="cl-headline">ခရမ်းချဉ်သီးရွက် AI ခန့်မှန်းစစ်ဆေးမှု</div>
           <div class="hero-subtitle">ခရမ်းချဉ်သီးရွက်ပုံတင်ပြီး အမျိုးအစားခန့်မှန်းချက်ကို ကြည့်ပါ။</div>
@@ -901,6 +932,7 @@ def main():
         key="canopylens_crop_selector",
     )
     if crop_choice == "ခရမ်းချဉ်သီး (Tomato)":
+        inject_tomato_background()
         render_tomato_prediction_page()
         st.stop()
 
