@@ -1526,10 +1526,8 @@ def main():
     image_bytes = st.session_state["analysis_image_bytes"]
     specimen_img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     specimen_title = f"ပြောင်းရွက်နမူနာ ({st.session_state['analysis_image_name']})"
-    model, active_model_path, model_error = resolve_model("")
-    if active_model_path is not None:
-        st.success(f"CNN Model ချိတ်ဆက်ပြီး: {active_model_path.name}")
-    else:
+    model, _, model_error = resolve_model("")
+    if model is None:
         st.warning("CNN Model မတွေ့သေးပါ။ Demo Preview Mode ဖြင့် စစ်ဆေးနေပါသည်။")
         if model_error:
             st.caption(f"အသေးစိတ်: {model_error}")
