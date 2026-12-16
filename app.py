@@ -1096,6 +1096,7 @@ def render_tomato_prediction_page():
 
     predicted_class = max(probs, key=probs.get)
     confidence = probs[predicted_class]
+    guidance = TOMATO_MANAGEMENT_GUIDANCE[predicted_class]
     top_predictions = sorted(
         probs.items(),
         key=lambda item: item[1],
@@ -1114,6 +1115,37 @@ def render_tomato_prediction_page():
         st.metric("မော်ဒယ်ရမှတ်", f"{confidence:.1%}")
         st.caption("ရမှတ်သည် အာမခံချက်မဟုတ်ဘဲ မော်ဒယ်၏ ခန့်မှန်းဖြစ်နိုင်ခြေကိုသာ ပြသည်။")
 
+        with st.container(border=True):
+            st.markdown("#### ရောဂါအလိုက် ဆေးအကြံပြုချက်")
+            chemical_status = guidance["chemical_status"]
+            if chemical_status == "awba":
+                for medicine_name, rate, product_url in guidance["medicines"]:
+                    st.markdown(
+                        f"- **{medicine_name}** — {rate} "
+                        f"([အသေးစိတ်]({product_url}))"
+                    )
+                st.caption(
+                    f"ရင်းမြစ်: [ခရမ်းချဉ်သီးလမ်းညွှန်]"
+                    f"({TOMATO_AWBA_CROP_GUIDE_URL})"
+                )
+                st.warning(
+                    guidance["medicine_note"]
+                    + " ဆေးမဖျန်းမီ ထုတ်ကုန်တစ်ခုချင်းစီ၏ label၊ ရောစပ်ခွင့်နှင့် "
+                    "ရိတ်သိမ်းမီစောင့်ဆိုင်းရမည့်ကာလကို စစ်ဆေးပါ။"
+                )
+            elif chemical_status == "not_verified":
+                st.warning(
+                    "ဤရောဂါအတွက် အတည်ပြုထားသော ဆေးအမည်နှင့် သုံးနှုန်းကို "
+                    "လက်ရှိလမ်းညွှန်တွင် မတွေ့ရသေးပါ။ အတည်မပြုထားသောဆေးကို "
+                    "မသုံးဘဲ ဒေသခံစိုက်ပျိုးရေးပညာရှင်နှင့် စစ်ဆေးပါ။"
+                )
+            elif chemical_status == "viral":
+                st.info(
+                    "ဗိုင်းရပ်စ်ရောဂါကို ကုသပျောက်ကင်းစေသော ပိုးသတ်ဆေး မရှိပါ။"
+                )
+            else:
+                st.success("အပင်ကျန်းမာနေသဖြင့် ဆေးဖျန်းရန် မလိုအပ်ပါ။")
+
     st.subheader("အခြားဖြစ်နိုင်ခြေများ")
     st.table(
         [
@@ -1125,41 +1157,11 @@ def render_tomato_prediction_page():
         ]
     )
 
-    guidance = TOMATO_MANAGEMENT_GUIDANCE[predicted_class]
     st.subheader("ခန့်မှန်းရောဂါအမည်နှင့် စီမံခန့်ခွဲမှု")
     st.markdown(f"**Disease name:** {guidance['english_name']}")
     st.markdown("**ဆောင်ရွက်ရန်:**")
     for action in guidance["actions"]:
         st.markdown(f"- {action}")
-
-    chemical_status = guidance["chemical_status"]
-    if chemical_status == "awba":
-        st.markdown("**Myanma Awba ခရမ်းချဉ်သီးလမ်းညွှန်အရ ဆေးအကြံပြုချက်:**")
-        for medicine_name, rate, product_url in guidance["medicines"]:
-            st.markdown(f"- [{medicine_name}]({product_url}) — {rate}")
-        st.caption(
-            f"ရင်းမြစ်: [ခရမ်းချဉ်သီးလမ်းညွှန်]({TOMATO_AWBA_CROP_GUIDE_URL})"
-        )
-        st.warning(
-            guidance["medicine_note"]
-            + " ဆေးမဖျန်းမီ ထုတ်ကုန်တစ်ခုချင်းစီ၏ label၊ ရောစပ်ခွင့်နှင့် "
-            "ရိတ်သိမ်းမီစောင့်ဆိုင်းရမည့်ကာလကို စစ်ဆေးပါ။"
-        )
-    elif chemical_status == "not_verified":
-        st.warning(
-            "Myanma Awba ခရမ်းချဉ်သီးလမ်းညွှန်တွင် ဤရောဂါအမျိုးအစားအတွက် "
-            "သီးသန့်ဆေးနှင့်နှုန်းထားကို မဖော်ပြထားပါ။ ဆေးအမျိုးအစားတူသည်ဟုသာယူဆပြီး "
-            "မသုံးပါနှင့်။ [လမ်းညွှန်ကိုကြည့်ရန်](%s) သို့မဟုတ် "
-            "ဒေသခံစိုက်ပျိုးရေးပညာရှင်ထံ အတည်ပြုပါ။"
-            % TOMATO_AWBA_CROP_GUIDE_URL
-        )
-    elif chemical_status == "viral":
-        st.info(
-            "ဆေးအကြံပြုချက်: ဗိုင်းရပ်စ်ရောဂါကို ကုသပျောက်ကင်းစေသော "
-            "ပိုးသတ်ဆေး မရှိပါ။"
-        )
-    else:
-        st.success("ဆေးအကြံပြုချက်: မလိုအပ်ပါ။")
 
     with st.expander(
         "Myanma Awba ခရမ်းချဉ်သီးလမ်းညွှန်မှ ရောဂါများအတွက် ဆေးနမူနာများ"
