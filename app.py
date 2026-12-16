@@ -57,6 +57,94 @@ TOMATO_DISPLAY_NAMES = {
     "Tomato___healthy": "ကျန်းမာသော အရွက်",
 }
 
+TOMATO_MANAGEMENT_GUIDANCE = {
+    "Tomato___Bacterial_spot": {
+        "english_name": "Bacterial spot",
+        "actions": [
+            "ကူးစက်နေသော အရွက်/အပင်အကြွင်းအကျန်များကို ဖယ်ရှားပါ။",
+            "အရွက်စိုနေချိန် ကိုင်တွယ်ခြင်းကို ရှောင်ပြီး ရေဖျန်းရာတွင် အရွက်မစိုစေရန် ဂရုစိုက်ပါ။",
+            "ရောဂါကင်းသော မျိုးစေ့နှင့် ပျိုးပင်ကို အသုံးပြုပြီး သီးနှံလှည့်စိုက်ပါ။",
+        ],
+        "chemical_status": "not_verified",
+    },
+    "Tomato___Early_blight": {
+        "english_name": "Early blight",
+        "actions": [
+            "ရောဂါကျနေသော အောက်ပိုင်းအရွက်များနှင့် အပင်အကြွင်းအကျန်များကို ဖယ်ရှားပါ။",
+            "မြေဖုံးပစ္စည်းအသုံးပြုပြီး အရွက်ပေါ်သို့ မြေစင်ခြင်းနှင့် အရွက်စိုခြင်းကို လျှော့ချပါ။",
+            "ခရမ်းချဉ်သီးမဟုတ်သော သီးနှံများနှင့် လှည့်စိုက်ပါ။",
+        ],
+        "chemical_status": "not_verified",
+    },
+    "Tomato___Late_blight": {
+        "english_name": "Late blight",
+        "actions": [
+            "ကူးစက်နေသော အပင်အစိတ်အပိုင်းများကို ချက်ချင်း သီးခြားဖယ်ရှားပါ။",
+            "စိုထိုင်းဆနှင့် အရွက်စိုချိန်ကို လျှော့ချပြီး လေဝင်လေထွက်ကောင်းအောင် စီမံပါ။",
+            "လျင်မြန်စွာ ပျံ့နှံ့နိုင်သောကြောင့် ဒေသခံ စိုက်ပျိုးရေးပညာရှင်ထံ အမြန်ပြသပါ။",
+        ],
+        "chemical_status": "not_verified",
+    },
+    "Tomato___Leaf_Mold": {
+        "english_name": "Leaf mold",
+        "actions": [
+            "အပင်များကြား လေဝင်လေထွက်ကောင်းစေပြီး စိုက်ခင်းအတွင်း စိုထိုင်းဆကို လျှော့ချပါ။",
+            "အရွက်ပေါ်ရေမတင်စေရန် ရေလောင်းနည်းကို ပြင်ဆင်ပြီး ရောဂါကျအရွက်များကို ဖယ်ရှားပါ။",
+        ],
+        "chemical_status": "not_verified",
+    },
+    "Tomato___Septoria_leaf_spot": {
+        "english_name": "Septoria leaf spot",
+        "actions": [
+            "ရောဂါကျအရွက်များနှင့် အပင်အကြွင်းအကျန်များကို ဖယ်ရှားပါ။",
+            "အရွက်ပေါ်သို့ မြေစင်ခြင်းနှင့် ရေစိုခြင်းကို လျှော့ချပြီး သီးနှံလှည့်စိုက်ပါ။",
+        ],
+        "chemical_status": "not_verified",
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+        "english_name": "Two-spotted spider mite",
+        "actions": [
+            "အရွက်အောက်ဘက်ကို စစ်ဆေးပြီး ပိုးများသော အရွက်များကို ဖယ်ရှားပါ။",
+            "အပင်ရေငတ်ခြင်းနှင့် ဖုန်ထူခြင်းကို လျှော့ချပြီး ဆက်လက်ကျရောက်မှုရှိမရှိ စောင့်ကြည့်ပါ။",
+        ],
+        "chemical_status": "not_verified",
+    },
+    "Tomato___Target_Spot": {
+        "english_name": "Target spot",
+        "actions": [
+            "ရောဂါကျအရွက်နှင့် အပင်အကြွင်းအကျန်များကို ဖယ်ရှားပါ။",
+            "အပင်များအကြား လေဝင်လေထွက်ကောင်းစေပြီး အရွက်စိုချိန်ကို လျှော့ချပါ။",
+            "ခရမ်းချဉ်သီးမဟုတ်သော သီးနှံများနှင့် လှည့်စိုက်ပါ။",
+        ],
+        "chemical_status": "not_verified",
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+        "english_name": "Tomato yellow leaf curl virus",
+        "actions": [
+            "ဗိုင်းရပ်စ်ကို ကုသပျောက်ကင်းစေသော ပိုးသတ်ဆေးမရှိပါ။",
+            "ရောဂါသံသယရှိသော အပင်များကို သီးခြားထားပြီး ဒေသခံပညာရှင်နှင့် တိုင်ပင်ပါ။",
+            "ရောဂါကင်းသော ပျိုးပင်သုံးပြီး ပိုးသယ်ဆောင်နိုင်သော ယင်ဖြူနှင့် ပေါင်းပင်များကို စောင့်ကြည့်ထိန်းချုပ်ပါ။",
+        ],
+        "chemical_status": "viral",
+    },
+    "Tomato___Tomato_mosaic_virus": {
+        "english_name": "Tomato mosaic virus",
+        "actions": [
+            "ဗိုင်းရပ်စ်ကို ကုသပျောက်ကင်းစေသော ပိုးသတ်ဆေးမရှိပါ။",
+            "ရောဂါသံသယရှိသော အပင်များကို သီးခြားထားပြီး ကိရိယာများကို သန့်ရှင်းပါ။",
+            "ရောဂါကင်းသော မျိုးစေ့နှင့် ပျိုးပင်ကို အသုံးပြုပါ။",
+        ],
+        "chemical_status": "viral",
+    },
+    "Tomato___healthy": {
+        "english_name": "Healthy",
+        "actions": [
+            "ပုံမှန်စောင့်ကြည့်ပြီး သန့်ရှင်းသော စိုက်ခင်းစီမံမှုကို ဆက်လက်လုပ်ဆောင်ပါ။",
+        ],
+        "chemical_status": "not_needed",
+    },
+}
+
 DISPLAY_NAMES = {
     "Healthy": "ရောဂါလက္ခဏာမတွေ့ရသော ပြောင်းပင် (Healthy)",
     "Blight": "ပြောင်းရွက်ခြောက်ရောဂါ (Leaf Blight)",
@@ -750,6 +838,30 @@ def render_tomato_prediction_page():
             for class_name, probability in top_predictions
         ]
     )
+
+    guidance = TOMATO_MANAGEMENT_GUIDANCE[predicted_class]
+    st.subheader("ခန့်မှန်းရောဂါအမည်နှင့် စီမံခန့်ခွဲမှု")
+    st.markdown(f"**Disease name:** {guidance['english_name']}")
+    st.markdown("**ဆောင်ရွက်ရန်:**")
+    for action in guidance["actions"]:
+        st.markdown(f"- {action}")
+
+    chemical_status = guidance["chemical_status"]
+    if chemical_status == "not_verified":
+        st.warning(
+            "တိကျသော ဓာတုဆေးအမည်နှင့် နှုန်းထားကို မြန်မာနိုင်ငံရှိ "
+            "ခရမ်းချဉ်သီးအတွက် သက်ဆိုင်ရာ label ဖြင့် အတည်မပြုနိုင်သေးပါ။ "
+            "ခန့်မှန်း၍ ဆေးမသုံးပါနှင့်။ "
+            "[တရားဝင် PPD အချက်အလက်ကို စစ်ဆေးပါ](https://ppd.doa.gov.mm/) "
+            "သို့မဟုတ် ဒေသခံ စိုက်ပျိုးရေးပညာရှင်ထံ မေးမြန်းပါ။"
+        )
+    elif chemical_status == "viral":
+        st.info(
+            "ဆေးအကြံပြုချက်: ဗိုင်းရပ်စ်ရောဂါကို ကုသပျောက်ကင်းစေသော "
+            "ပိုးသတ်ဆေး မရှိပါ။"
+        )
+    else:
+        st.success("ဆေးအကြံပြုချက်: မလိုအပ်ပါ။")
 
 
 def estimate_application_amounts(predicted_class: str, acres: float) -> tuple[float, float, float, str] | None:
