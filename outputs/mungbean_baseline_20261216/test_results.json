@@ -1,0 +1,40 @@
+{
+  "evaluation": "independent_deduplicated_test_split",
+  "test_sample_count": 164,
+  "test_loss": 1.3374933004379272,
+  "test_accuracy": 0.3658536672592163,
+  "test_accuracy_percent": 36.58536672592163,
+  "class_names": [
+    "Healthy",
+    "Caterpillars",
+    "Leaf_Curl",
+    "Yellow_Mosaic_Virus"
+  ],
+  "confusion_matrix_rows_true_columns_predicted": [
+    [
+      0,
+      0,
+      44,
+      0
+    ],
+    [
+      0,
+      0,
+      45,
+      0
+    ],
+    [
+      0,
+      0,
+      60,
+      0
+    ],
+    [
+      0,
+      0,
+      15,
+      0
+    ]
+  ],
+  "candidate_model": "C:\\Users\\HomeZ\\Desktop\\Corn_Disease_Detection\\models\\mungbean_baseline_20261216\\mungbean_disease_model_candidate.keras"
+}

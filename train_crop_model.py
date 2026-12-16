@@ -1,4 +1,4 @@
-"""Train an independent CNN for Mung Bean or Rice. Does not touch Corn."""
+"""Train an independent CNN for Tomato or Rice. Does not touch Corn."""
 import argparse
 from pathlib import Path
 import tensorflow as tf
@@ -35,7 +35,7 @@ def load_split(path, classes, shuffle):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--crop", choices=["mungbean", "rice"], required=True)
+    parser.add_argument("--crop", choices=["tomato", "rice"], required=True)
     crop = parser.parse_args().crop
     config = CROPS[crop]
     classes = config["classes"]

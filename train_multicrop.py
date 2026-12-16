@@ -2,10 +2,9 @@
 import os
 import json
 import argparse
-import hashlib
-import random
 from pathlib import Path
 
+import numpy as np
 import tensorflow as tf
 import matplotlib.pyplot as plt
 
@@ -35,14 +34,20 @@ CROP_CONFIG = {
         ]
     },
 
-    "mungbean": {
-        "folder": "MungBean",
-        "model_name": "mungbean_disease_model.keras",
+    "tomato": {
+        "folder": "tomato",
+        "model_name": "tomato_disease_model.keras",
         "classes": [
-            "Healthy",
-            "Caterpillars",
-            "Leaf_Curl",
-            "Yellow_Mosaic_Virus"
+            "Tomato___Bacterial_spot",
+            "Tomato___Early_blight",
+            "Tomato___Late_blight",
+            "Tomato___Leaf_Mold",
+            "Tomato___Septoria_leaf_spot",
+            "Tomato___Spider_mites Two-spotted_spider_mite",
+            "Tomato___Target_Spot",
+            "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "Tomato___Tomato_mosaic_virus",
+            "Tomato___healthy",
         ]
     },
 
@@ -179,6 +184,86 @@ def build_cnn_model(num_classes):
     return model
 
 
+def build_transfer_backbone(weights="imagenet"):
+    backbone = tf.keras.applications.MobileNetV2(
+        input_shape=(*IMAGE_SIZE, 3),
+        include_top=False,
+        weights=weights,
+        pooling="avg"
+    )
+    backbone.trainable = False
+    return backbone
+
+
+def build_classifier_head(num_classes, feature_size):
+    inputs = tf.keras.Input(
+        shape=(feature_size,),
+        name="image_features"
+    )
+    x = tf.keras.layers.Dense(256, activation="relu")(inputs)
+    x = tf.keras.layers.Dropout(0.35)(x)
+    outputs = tf.keras.layers.Dense(
+        num_classes,
+        activation="softmax",
+        name="predictions"
+    )(x)
+    model = tf.keras.Model(inputs, outputs, name="feature_classifier")
+    model.compile(
+        optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
+        loss="sparse_categorical_crossentropy",
+        metrics=["accuracy"]
+    )
+    return model
+
+
+def build_transfer_model(backbone, classifier):
+    inputs = tf.keras.Input(
+        shape=(*IMAGE_SIZE, 3),
+        name="normalized_leaf_image"
+    )
+    x = tf.keras.layers.Rescaling(
+        scale=2.0,
+        offset=-1.0,
+        name="mobilenet_preprocessing"
+    )(inputs)
+    features = backbone(x, training=False)
+    outputs = classifier(features)
+    model = tf.keras.Model(
+        inputs,
+        outputs,
+        name="leaf_transfer_classifier"
+    )
+    model.compile(
+        optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
+        loss="sparse_categorical_crossentropy",
+        metrics=["accuracy"]
+    )
+    return model
+
+
+def extract_features(dataset, backbone, split_name):
+    feature_batches = []
+    label_batches = []
+
+    for images, labels in dataset:
+        normalized_images = tf.cast(images, tf.float32) / 255.0
+        mobilenet_images = normalized_images * 2.0 - 1.0
+        batch_features = backbone(
+            mobilenet_images,
+            training=False
+        )
+        feature_batches.append(batch_features.numpy())
+        label_batches.append(labels.numpy())
+
+    if not feature_batches:
+        raise ValueError(f"{split_name} dataset is empty.")
+
+    features = np.concatenate(feature_batches, axis=0)
+    labels = np.concatenate(label_batches, axis=0)
+    print(f"Extracted {len(labels)} {split_name} image features.")
+    return features, labels
+
+
 # ==========================================
 # 4. LOAD DATASET
 # ==========================================
@@ -192,100 +277,6 @@ def load_dataset(crop_name, config):
     test_dir = crop_dir / "test"
 
     expected_classes = config["classes"]
-
-    if crop_name == "mungbean":
-        images_by_class = {class_name: {} for class_name in expected_classes}
-        digest_classes = {}
-        supported_extensions = {".bmp", ".gif", ".jpeg", ".jpg", ".png"}
-
-        for split in ("train", "validation", "test"):
-            split_dir = crop_dir / split
-            if not split_dir.exists():
-                raise FileNotFoundError(
-                    f"Dataset folder not found: {split_dir}"
-                )
-
-            actual_classes = sorted(
-                path.name for path in split_dir.iterdir()
-                if path.is_dir()
-            )
-            if actual_classes != sorted(expected_classes):
-                raise ValueError(
-                    f"Class mismatch in {split_dir}\n"
-                    f"Expected: {expected_classes}\n"
-                    f"Found: {actual_classes}"
-                )
-
-            for class_name in expected_classes:
-                class_dir = split_dir / class_name
-                for image_path in sorted(class_dir.rglob("*")):
-                    if not image_path.is_file() or image_path.suffix.lower() not in supported_extensions:
-                        continue
-
-                    digest = hashlib.sha256(image_path.read_bytes()).hexdigest()
-                    existing_class = digest_classes.setdefault(digest, class_name)
-                    if existing_class != class_name:
-                        raise ValueError(
-                            f"Identical image appears under multiple classes: "
-                            f"{existing_class}, {class_name}"
-                        )
-                    images_by_class[class_name].setdefault(digest, image_path)
-
-        rng = random.Random(SEED)
-        samples_by_split = {"train": [], "validation": [], "test": []}
-        for class_name in expected_classes:
-            class_images = list(images_by_class[class_name].values())
-            if len(class_images) < 3:
-                raise ValueError(
-                    f"At least 3 unique images are required for {class_name}; "
-                    f"found {len(class_images)}"
-                )
-            rng.shuffle(class_images)
-            train_end = max(1, min(len(class_images) - 2, int(len(class_images) * 0.70)))
-            validation_end = max(
-                train_end + 1,
-                min(len(class_images) - 1, int(len(class_images) * 0.85))
-            )
-            samples_by_split["train"].extend(
-                (path, class_name) for path in class_images[:train_end]
-            )
-            samples_by_split["validation"].extend(
-                (path, class_name) for path in class_images[train_end:validation_end]
-            )
-            samples_by_split["test"].extend(
-                (path, class_name) for path in class_images[validation_end:]
-            )
-
-        def make_dataset(samples, shuffle):
-            paths = [str(path) for path, _ in samples]
-            labels = [expected_classes.index(class_name) for _, class_name in samples]
-            dataset = tf.data.Dataset.from_tensor_slices((paths, labels))
-            if shuffle:
-                dataset = dataset.shuffle(
-                    len(samples), seed=SEED, reshuffle_each_iteration=True
-                )
-
-            def load_image(path, label):
-                image = tf.io.decode_image(
-                    tf.io.read_file(path), channels=3, expand_animations=False
-                )
-                image.set_shape([None, None, 3])
-                image = tf.image.resize(image, IMAGE_SIZE)
-                return image, label
-
-            return dataset.map(
-                load_image, num_parallel_calls=tf.data.AUTOTUNE
-            ).batch(BATCH_SIZE).prefetch(tf.data.AUTOTUNE)
-
-        print(
-            "Using deduplicated, stratified MungBean split:",
-            {split: len(samples) for split, samples in samples_by_split.items()}
-        )
-        return (
-            make_dataset(samples_by_split["train"], True),
-            make_dataset(samples_by_split["validation"], False),
-            make_dataset(samples_by_split["test"], False),
-        )
 
     for folder in [train_dir, val_dir]:
         if not folder.exists():
@@ -453,48 +444,87 @@ def train_crop(crop_name, overwrite=False, candidate=False):
         config
     )
 
-    # Build Model
-    model = build_cnn_model(
-        num_classes=len(config["classes"])
-    )
-
-    model.summary()
-
-    # Callbacks
-    callbacks = [
-
-        tf.keras.callbacks.ModelCheckpoint(
-            filepath=str(model_path),
-            monitor="val_loss",
-            save_best_only=True,
-            mode="min",
-            verbose=1
-        ),
-
-        tf.keras.callbacks.EarlyStopping(
-            monitor="val_loss",
-            patience=7,
-            restore_best_weights=True,
-            verbose=1
-        ),
-
-        tf.keras.callbacks.ReduceLROnPlateau(
-            monitor="val_loss",
-            factor=0.5,
-            patience=3,
-            min_lr=1e-7,
-            verbose=1
+    if candidate:
+        print(
+            "Candidate strategy: frozen MobileNetV2 features; "
+            "ImageNet weights may need to be downloaded."
         )
-    ]
-
-    # Training
-    history = model.fit(
-        train_ds,
-        validation_data=val_ds,
-        epochs=EPOCHS,
-        callbacks=callbacks,
-        shuffle=False
-    )
+        backbone = build_transfer_backbone()
+        train_features, train_labels = extract_features(
+            train_ds,
+            backbone,
+            "training"
+        )
+        val_features, val_labels = extract_features(
+            val_ds,
+            backbone,
+            "validation"
+        )
+        model = build_classifier_head(
+            num_classes=len(config["classes"]),
+            feature_size=int(backbone.output_shape[-1])
+        )
+        model.summary()
+        callbacks = [
+            tf.keras.callbacks.EarlyStopping(
+                monitor="val_loss",
+                patience=5,
+                restore_best_weights=True,
+                verbose=1
+            ),
+            tf.keras.callbacks.ReduceLROnPlateau(
+                monitor="val_loss",
+                factor=0.5,
+                patience=2,
+                min_lr=1e-7,
+                verbose=1
+            )
+        ]
+        history = model.fit(
+            train_features,
+            train_labels,
+            validation_data=(val_features, val_labels),
+            batch_size=256,
+            epochs=EPOCHS,
+            callbacks=callbacks,
+            shuffle=True
+        )
+        model = build_transfer_model(backbone, model)
+        model.summary()
+    else:
+        model = build_cnn_model(
+            num_classes=len(config["classes"])
+        )
+        model.summary()
+        callbacks = [
+            tf.keras.callbacks.ModelCheckpoint(
+                filepath=str(model_path),
+                monitor="val_loss",
+                save_best_only=True,
+                mode="min",
+                verbose=1
+            ),
+            tf.keras.callbacks.EarlyStopping(
+                monitor="val_loss",
+                patience=7,
+                restore_best_weights=True,
+                verbose=1
+            ),
+            tf.keras.callbacks.ReduceLROnPlateau(
+                monitor="val_loss",
+                factor=0.5,
+                patience=3,
+                min_lr=1e-7,
+                verbose=1
+            )
+        ]
+        history = model.fit(
+            train_ds,
+            validation_data=val_ds,
+            epochs=EPOCHS,
+            callbacks=callbacks,
+            shuffle=False
+        )
 
     # Save best model after restoring best weights
     model.save(model_path)
@@ -544,8 +574,18 @@ def train_crop(crop_name, overwrite=False, candidate=False):
             model_path
         )
 
+        test_eval_ds = test_ds
+        if candidate:
+            test_eval_ds = test_ds.map(
+                lambda images, labels: (
+                    tf.cast(images, tf.float32) / 255.0,
+                    labels
+                ),
+                num_parallel_calls=tf.data.AUTOTUNE
+            ).prefetch(tf.data.AUTOTUNE)
+
         test_loss, test_accuracy = best_model.evaluate(
-            test_ds,
+            test_eval_ds,
             verbose=1
         )
 
@@ -587,7 +627,7 @@ if __name__ == "__main__":
         "--crop",
         type=str,
         required=True,
-        choices=["corn", "mungbean", "rice", "all"],
+        choices=["corn", "tomato", "rice", "all"],
         help="Select crop model to train"
     )
 
@@ -600,19 +640,20 @@ if __name__ == "__main__":
     parser.add_argument(
         "--candidate",
         action="store_true",
-        help="Save a separate candidate model and report without replacing existing files"
+        help="Train a separate MobileNetV2 transfer-learning candidate without replacing existing files"
     )
 
     args = parser.parse_args()
 
     if args.crop == "all":
 
-        crops = ["corn", "mungbean", "rice"]
+        crops = ["corn", "tomato", "rice"]
 
     else:
 
         crops = [args.crop]
 
+    failed_crops = []
     for crop in crops:
 
         try:
@@ -623,10 +664,16 @@ if __name__ == "__main__":
             )
 
         except Exception as error:
+            failed_crops.append(crop)
 
             print(f"\nERROR while training {crop}:")
             print(error)
 
             print("Moving to next crop if available...")
+
+    if failed_crops:
+        raise SystemExit(
+            f"Training failed for: {', '.join(failed_crops)}"
+        )
 
     print("\nCanopyLens Training Process Finished.")

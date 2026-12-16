@@ -18,20 +18,15 @@ insert = r'''
     # Existing Corn analysis code below remains unchanged.
     crop_choice = st.selectbox(
         "စစ်ဆေးမည့် သီးနှံကို ရွေးချယ်ပါ",
-        ["ပြောင်း (Corn)", "ပဲတီစိမ်း (Mung Bean)", "စပါး (Rice)"],
+        ["ပြောင်း (Corn)", "ခရမ်းချဉ်သီး (Tomato)"],
         key="canopylens_crop_selector",
     )
     if crop_choice != "ပြောင်း (Corn)":
         crop_info = {
-            "ပဲတီစိမ်း (Mung Bean)": {
-                "name": "Mung Bean",
-                "classes": ["Healthy", "Cercospora Leaf Spot", "Powdery Mildew", "Rust", "Anthracnose"],
-                "model": "models/mungbean_disease_model.keras",
-            },
-            "စပါး (Rice)": {
-                "name": "Rice",
-                "classes": ["Healthy", "Bacterial Leaf Blight", "Brown Spot", "Leaf Blast", "Leaf Smut"],
-                "model": "models/rice_disease_model.keras",
+            "ခရမ်းချဉ်သီး (Tomato)": {
+                "name": "Tomato",
+                "classes": ["Healthy", "Bacterial spot", "Early blight", "Late blight", "Leaf mold", "Septoria leaf spot", "Spider mites", "Target spot", "Tomato yellow leaf curl virus", "Tomato mosaic virus"],
+                "model": "models/tomato_disease_model.keras",
             },
         }[crop_choice]
         st.markdown(

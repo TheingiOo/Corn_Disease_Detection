@@ -20,7 +20,7 @@ except ImportError:
 # PAGE CONFIG
 # =========================
 st.set_page_config(
-    page_title="ပြောင်းပင်ရောဂါ နှင့် ပဲတီစိမ်းပင်ရောဂါ စစ်ဆေးခြင်းနှင့် ကုသရန် အကြံပြုချက်များ",
+    page_title="ပြောင်းပင်ရောဂါ နှင့် ခရမ်းချဉ်သီးပင်ရောဂါ စစ်ဆေးခြင်းနှင့် ကုသရန် အကြံပြုချက်များ",
     page_icon="🌱",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -30,6 +30,32 @@ st.set_page_config(
 # CONFIGURATION
 # =========================
 CLASS_NAMES = ["Healthy", "Blight", "Common_Rust"]
+
+TOMATO_MODEL_CLASS_NAMES = [
+    "Tomato___Bacterial_spot",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___Leaf_Mold",
+    "Tomato___Septoria_leaf_spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite",
+    "Tomato___Target_Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato___Tomato_mosaic_virus",
+    "Tomato___healthy",
+]
+
+TOMATO_DISPLAY_NAMES = {
+    "Tomato___Bacterial_spot": "ဘက်တီးရီးယား အစက်ပြောက်ရောဂါ",
+    "Tomato___Early_blight": "ခရမ်းချဉ်သီး စောရွက်ခြောက်ရောဂါ",
+    "Tomato___Late_blight": "ခရမ်းချဉ်သီး နောက်ကျရွက်ခြောက်ရောဂါ",
+    "Tomato___Leaf_Mold": "အရွက်မှိုရောဂါ",
+    "Tomato___Septoria_leaf_spot": "Septoria အရွက်အစက်ပြောက်ရောဂါ",
+    "Tomato___Spider_mites Two-spotted_spider_mite": "ပင့်ကူမွှားကျရောက်မှု",
+    "Tomato___Target_Spot": "Target spot အရွက်အစက်ပြောက်ရောဂါ",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": "အဝါရောင်ရွက်ကွေးဗိုင်းရပ်စ်ရောဂါ",
+    "Tomato___Tomato_mosaic_virus": "မိုဆိတ်ဗိုင်းရပ်စ်ရောဂါ",
+    "Tomato___healthy": "ကျန်းမာသော အရွက်",
+}
 
 DISPLAY_NAMES = {
     "Healthy": "ရောဂါလက္ခဏာမတွေ့ရသော ပြောင်းပင် (Healthy)",
@@ -599,20 +625,34 @@ def draw_lesion_overlay(image: Image.Image, predicted_class: str) -> Image.Image
     return Image.alpha_composite(annotated, overlay).convert("RGB")
 
 
-def predict_disease(image: Image.Image, model):
+def predict_model_probabilities(image: Image.Image, model, class_names: list[str]):
     resized = image.convert("RGB").resize(IMAGE_SIZE)
     arr = np.asarray(resized, dtype=np.float32) / 255.0
+    batch = np.expand_dims(arr, axis=0)
+    predictions = np.asarray(model.predict(batch, verbose=0))
 
+    expected_shape = (1, len(class_names))
+    if predictions.shape != expected_shape:
+        raise ValueError(
+            f"Model returned shape {predictions.shape}; expected {expected_shape}."
+        )
+
+    preds = predictions[0]
+    if not np.all(np.isfinite(preds)):
+        raise ValueError("Model returned non-finite prediction scores.")
+    if not np.isclose(np.sum(preds), 1.0, atol=1e-2) or np.any(preds < 0):
+        exp_preds = np.exp(preds - np.max(preds))
+        preds = exp_preds / np.sum(exp_preds)
+    return {class_names[i]: float(preds[i]) for i in range(len(class_names))}
+
+
+def predict_disease(image: Image.Image, model):
     if model is not None:
-        batch = np.expand_dims(arr, axis=0)
-        preds = model.predict(batch, verbose=0)[0]
-        # Apply softmax if logits are returned
-        if not np.isclose(np.sum(preds), 1.0, atol=1e-2) or np.any(preds < 0):
-            exp_preds = np.exp(preds - np.max(preds))
-            preds = exp_preds / np.sum(exp_preds)
-        probs = {CLASS_NAMES[i]: float(preds[i]) for i in range(len(CLASS_NAMES))}
+        probs = predict_model_probabilities(image, model, CLASS_NAMES)
         mode = "CNN Model (.keras) ချိတ်ဆက်ပြီး"
     else:
+        resized = image.convert("RGB").resize(IMAGE_SIZE)
+        arr = np.asarray(resized, dtype=np.float32) / 255.0
         r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
         brown_mask = (r > g * 0.92) & (g > b * 1.05) & (r > 0.32)
         rust_mask = (r > g * 1.15) & (r > 0.40)
@@ -629,6 +669,87 @@ def predict_disease(image: Image.Image, model):
 
     top_class = max(probs, key=probs.get)
     return top_class, probs, mode
+
+
+def render_tomato_prediction_page():
+    st.markdown(
+        """
+        <div class="hero-banner"><div class="hero-copy">
+          <div class="hero-kicker">CANOPYLENS · TOMATO</div>
+          <div class="cl-headline">ခရမ်းချဉ်သီးရွက် AI ခန့်မှန်းစစ်ဆေးမှု</div>
+          <div class="hero-subtitle">ခရမ်းချဉ်သီးရွက်ပုံတင်ပြီး အမျိုးအစားခန့်မှန်းချက်ကို ကြည့်ပါ။</div>
+        </div></div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.warning(
+        "ဤမော်ဒယ်သည် PlantVillage ပုံများဖြင့် စမ်းသပ်ထားခြင်းသာဖြစ်ပြီး "
+        "လယ်ကွင်းအခြေအနေတွင် အတည်ပြုမထားပါ။ ရလဒ်ကို အကြိုစစ်ဆေးမှုအဖြစ်သာ သုံးပါ။"
+    )
+    st.info(
+        "ဓာတုဆေး သို့မဟုတ် ကုသမှုကို ဤခန့်မှန်းချက်တစ်ခုတည်းအပေါ် မူတည်၍ မဆုံးဖြတ်ပါနှင့်။ "
+        "ဒေသခံစိုက်ပျိုးရေးပညာရှင်နှင့် အတည်ပြုပါ။"
+    )
+
+    model_path = BASE_DIR / "models" / "tomato_disease_model.keras"
+    model, model_error = load_cnn_model_from_path(str(model_path))
+    if model is None:
+        st.error(f"ခရမ်းချဉ်သီးမော်ဒယ်ကို မဖွင့်နိုင်ပါ: {model_error}")
+        return
+
+    uploaded_file = st.file_uploader(
+        "ခရမ်းချဉ်သီးရွက်ပုံ တင်ရန်",
+        type=["jpg", "jpeg", "png"],
+        help="JPG သို့မဟုတ် PNG ဖိုင်ကို ရွေးချယ်ပါ။",
+        key="tomato_leaf_upload",
+    )
+    if uploaded_file is None:
+        st.info("စစ်ဆေးရန် ခရမ်းချဉ်သီးရွက်ပုံကို တင်ပါ။")
+        return
+
+    try:
+        specimen_img = Image.open(
+            io.BytesIO(uploaded_file.getvalue())
+        ).convert("RGB")
+        probs = predict_model_probabilities(
+            specimen_img,
+            model,
+            TOMATO_MODEL_CLASS_NAMES,
+        )
+    except (OSError, ValueError) as error:
+        st.error(f"ပုံကို စစ်ဆေး၍မရပါ: {error}")
+        return
+
+    predicted_class = max(probs, key=probs.get)
+    confidence = probs[predicted_class]
+    top_predictions = sorted(
+        probs.items(),
+        key=lambda item: item[1],
+        reverse=True,
+    )[:3]
+
+    image_col, result_col = st.columns([1, 1], gap="large")
+    with image_col:
+        st.image(specimen_img, caption=uploaded_file.name, width="stretch")
+    with result_col:
+        st.subheader("အများဆုံးဖြစ်နိုင်သည့် အမျိုးအစား")
+        st.metric(
+            "မော်ဒယ်ခန့်မှန်းချက်",
+            TOMATO_DISPLAY_NAMES[predicted_class],
+        )
+        st.metric("မော်ဒယ်ရမှတ်", f"{confidence:.1%}")
+        st.caption("ရမှတ်သည် အာမခံချက်မဟုတ်ဘဲ မော်ဒယ်၏ ခန့်မှန်းဖြစ်နိုင်ခြေကိုသာ ပြသည်။")
+
+    st.subheader("အခြားဖြစ်နိုင်ခြေများ")
+    st.table(
+        [
+            {
+                "အမျိုးအစား": TOMATO_DISPLAY_NAMES[class_name],
+                "မော်ဒယ်ရမှတ်": f"{probability:.1%}",
+            }
+            for class_name, probability in top_predictions
+        ]
+    )
 
 
 def estimate_application_amounts(predicted_class: str, acres: float) -> tuple[float, float, float, str] | None:
@@ -659,7 +780,7 @@ def main():
     # Existing Corn analysis code below remains unchanged.
     crop_option_labels = {
         "ပြောင်း (Corn)": "🌽 ပြောင်း (Corn)",
-        "ပဲတီစိမ်း (Mung Bean)": "🫘 ပဲတီစိမ်း (Mung Bean)",
+        "ခရမ်းချဉ်သီး (Tomato)": "🍅 ခရမ်းချဉ်သီး (Tomato)",
     }
     crop_choice = st.selectbox(
         "စစ်ဆေးမည့် သီးနှံကို ရွေးချယ်ပါ",
@@ -667,39 +788,8 @@ def main():
         format_func=lambda choice: crop_option_labels[choice],
         key="canopylens_crop_selector",
     )
-    if crop_choice != "ပြောင်း (Corn)":
-        crop_info = {
-            "ပဲတီစိမ်း (Mung Bean)": {
-                "name": "Mung Bean",
-                "classes": ["Healthy", "Cercospora Leaf Spot", "Powdery Mildew", "Rust", "Anthracnose"],
-                "model": "models/mungbean_disease_model.keras",
-            },
-        }[crop_choice]
-        st.markdown(
-            """
-            <div class="hero-banner"><div class="hero-copy">
-              <div class="hero-kicker">CANOPYLENS · MULTI-CROP</div>
-              <div class="cl-headline">သီးနှံရောဂါ စစ်ဆေးမှု</div>
-              <div class="hero-subtitle">သီးနှံတစ်မျိုးချင်းစီအတွက် သီးခြား Dataset နှင့် CNN Model အသုံးပြုမည့် စနစ်။</div>
-            </div></div>
-            """,
-            unsafe_allow_html=True,
-        )
-        st.warning(
-            f"{crop_info['name']} အတွက် Dataset နှင့် CNN Model မရှိသေးပါ။ "
-            "လက်ရှိအချိန်တွင် AI ရောဂါခန့်မှန်းချက် မထုတ်ပေးသေးပါ။"
-        )
-        st.info("Dataset စုဆောင်းပြီး အတည်ပြုလေ့ကျင့်ပြီးမှ ရောဂါစစ်ဆေးမှုကို ဖွင့်ပေးပါမည်။ လက်ရှိ Corn Model ကို မပြောင်းလဲထားပါ။")
-        st.subheader("စတင်ပြင်ဆင်ထားသော ရောဂါအတန်းများ")
-        st.write("၊ ".join(crop_info["classes"]))
-        st.caption(f"အနာဂတ် Model ဖိုင်တည်နေရာ: {crop_info['model']}")
-        st.subheader("နောက်တစ်ဆင့်")
-        st.markdown(
-            "1. သီးနှံတစ်မျိုးချင်းစီအတွက် မှန်ကန်စွာ label လုပ်ထားသော ပုံများ စုဆောင်းရန်။\n"
-            "2. Train / Validation / Test အဖြစ် ခွဲရန်။\n"
-            "3. သီးခြား CNN Model လေ့ကျင့်ပြီး Test set ဖြင့် စမ်းသပ်ရန်။\n"
-            "4. စိုက်ပျိုးရေးပညာရှင်ဖြင့် ရောဂါအမည်နှင့် အကြံပြုချက်များ အတည်ပြုပြီးမှ အသုံးပြုရန်။"
-        )
+    if crop_choice == "ခရမ်းချဉ်သီး (Tomato)":
+        render_tomato_prediction_page()
         st.stop()
 
     st.markdown(
