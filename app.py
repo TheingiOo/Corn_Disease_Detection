@@ -590,12 +590,150 @@ def inject_custom_css():
             white-space: nowrap; line-height: 1.35; letter-spacing: -.4px;
         }
         .hero-subtitle { color: #354d3c; font-size: 15px; line-height: 1.8; }
+        .landing-hero {
+            position: relative; overflow: hidden; isolation: isolate;
+            border: 1px solid rgba(255,255,255,.18); border-radius: 28px;
+            background:
+                radial-gradient(circle at 78% 32%, rgba(119,203,151,.24), transparent 25%),
+                linear-gradient(120deg, #102F25 0%, #174A36 57%, #236447 100%);
+            box-shadow: 0 22px 55px rgba(19, 62, 42, .22);
+            margin: 12px 0 34px; padding: clamp(28px, 5vw, 58px);
+        }
+        .landing-hero::before, .landing-hero::after {
+            content: ""; position: absolute; z-index: -1; border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.12); pointer-events: none;
+        }
+        .landing-hero::before { width: 360px; height: 360px; right: 3%; top: -190px; }
+        .landing-hero::after { width: 290px; height: 290px; right: 8%; bottom: -205px; }
+        .landing-hero-grid {
+            display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(210px, .65fr);
+            align-items: center; gap: 30px;
+        }
+        .landing-eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            border: 1px solid rgba(255,255,255,.24); border-radius: 999px;
+            background: rgba(255,255,255,.09); color: #D7F5E3;
+            font-size: 11px; font-weight: 700; letter-spacing: 1.6px;
+            padding: 8px 13px;
+        }
+        .landing-title {
+            color: #FFFFFF; font-family: 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif;
+            font-size: clamp(28px, 3.5vw, 46px); font-weight: 700;
+            line-height: 1.55; margin: 20px 0 12px;
+        }
+        .landing-hero .landing-title {
+            color: #FFFFFF !important; font-size: clamp(28px, 3.5vw, 46px) !important;
+        }
+        .landing-description {
+            color: #E1F0E7; font-size: 15px; line-height: 1.9;
+            margin: 0; max-width: 720px;
+        }
+        .landing-highlights {
+            display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px;
+        }
+        .landing-highlight {
+            border: 1px solid rgba(255,255,255,.16); border-radius: 999px;
+            background: rgba(255,255,255,.08); color: #F1F8F3;
+            font-size: 12px; padding: 8px 12px;
+        }
+        .landing-hero-visual {
+            display: grid; justify-items: center; gap: 15px; padding: 20px 8px;
+        }
+        .landing-crop-emojis {
+            align-items: center; background: rgba(255,255,255,.10);
+            border: 1px solid rgba(255,255,255,.16); border-radius: 28px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 15px 35px rgba(0,0,0,.12);
+            display: flex; font-size: clamp(48px, 6vw, 74px); gap: 12px;
+            justify-content: center; min-height: 150px; width: min(100%, 240px);
+        }
+        .landing-visual-label {
+            color: #D7F5E3; font-size: 11px; font-weight: 700;
+            letter-spacing: 1.7px; text-align: center;
+        }
+        .crop-section-heading { margin: 0 auto 20px; text-align: center; }
+        .crop-section-kicker {
+            color: #39734A; font-size: 11px; font-weight: 800;
+            letter-spacing: 2px; margin-bottom: 5px;
+        }
+        .crop-section-title {
+            color: #173C2B; font-family: 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif;
+            font-size: clamp(21px, 2.5vw, 29px); font-weight: 700; line-height: 1.5;
+        }
+        .crop-section-description { color: #52645A; font-size: 14px; margin: 4px 0 0; }
+        .st-key-corn-crop-card, .st-key-tomato-crop-card {
+            background: rgba(255,255,255,.94); border: 1px solid rgba(32,82,54,.16);
+            border-radius: 22px; box-shadow: 0 10px 28px rgba(28,66,44,.09);
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+        .st-key-corn-crop-card:hover, .st-key-tomato-crop-card:hover {
+            border-color: rgba(33,112,71,.45); box-shadow: 0 17px 36px rgba(28,66,44,.15);
+            transform: translateY(-4px);
+        }
+        .crop-card-description {
+            color: #53665A; font-size: 13px; line-height: 1.8;
+            margin: 8px 0 16px; min-height: 48px;
+        }
+        .st-key-corn-crop-card [data-testid="stButton"] > button,
+        .st-key-tomato-crop-card [data-testid="stButton"] > button {
+            background: linear-gradient(115deg, #17633F, #258653);
+            border: 0 !important; border-radius: 12px; color: #FFFFFF !important;
+            font-weight: 700; min-height: 46px;
+            transition: transform .16s ease, box-shadow .16s ease;
+        }
+        .st-key-corn-crop-card [data-testid="stButton"] > button:hover,
+        .st-key-tomato-crop-card [data-testid="stButton"] > button:hover {
+            box-shadow: 0 7px 18px rgba(23,99,63,.24); color: #FFFFFF !important;
+            background: linear-gradient(115deg, #125435, #1D7547) !important;
+            transform: translateY(-1px);
+        }
+        .st-key-tomato-safety-panel,
+        .st-key-tomato-upload-panel,
+        .st-key-tomato-result-panel,
+        .st-key-tomato-medicine-panel,
+        .st-key-tomato-alternatives-panel,
+        .st-key-tomato-management-panel,
+        .st-key-tomato-guide-panel {
+            background: rgba(255,255,255,.94);
+            border: 1px solid rgba(32,82,54,.16);
+            border-radius: 20px;
+            box-shadow: 0 9px 26px rgba(28,66,44,.08);
+            margin-bottom: 16px;
+        }
+        .st-key-tomato-safety-panel,
+        .st-key-tomato-upload-panel { border-top: 3px solid #6BA982; }
+        .st-key-tomato-result-panel { border-top: 3px solid #287A50; }
+        .st-key-tomato-medicine-panel {
+            background: linear-gradient(135deg, #F2FAF4, #FFFFFF);
+            border-color: rgba(40,122,80,.22);
+        }
+        .st-key-tomato-alternatives-panel { border-top: 3px solid #6384B8; }
+        .st-key-tomato-management-panel { border-top: 3px solid #C28A3D; }
+        .st-key-tomato-guide-panel { border-top: 3px solid #9A6CA8; }
+        .st-key-tomato-safety-panel h3,
+        .st-key-tomato-upload-panel h3,
+        .st-key-tomato-result-panel h3,
+        .st-key-tomato-medicine-panel h4,
+        .st-key-tomato-alternatives-panel h3,
+        .st-key-tomato-management-panel h3,
+        .st-key-tomato-guide-panel h3 {
+            color: #17432F !important;
+            font-family: 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif !important;
+        }
         @media (max-width: 700px) {
             .hero-banner { min-height: 150px; background-position: 62% center; }
             .hero-copy { padding: 18px 16px; }
             .hero-copy .cl-headline { font-size: clamp(9px, 2.5vw, 18px); letter-spacing: -.7px; }
             .hero-kicker { font-size: 9px; letter-spacing: 1px; }
             .hero-subtitle { font-size: 12px; }
+            .landing-hero { border-radius: 22px; margin-bottom: 26px; padding: 27px 22px; }
+            .landing-hero-grid { grid-template-columns: 1fr; gap: 4px; }
+            .landing-hero .landing-title {
+                font-size: clamp(25px, 7vw, 34px) !important; margin-top: 16px;
+            }
+            .landing-description { font-size: 13px !important; }
+            .landing-hero-visual { display: none; }
+            .crop-section-description { font-size: 12px; }
+            .crop-card-description { min-height: 0; }
         }
         .single-disease { padding: 20px; border: 1px solid #a8cbb1; background: linear-gradient(135deg, #f2fbf3, #ffffff); border-radius: 15px; }
         .single-score { color: #17643b; font-size: 28px; font-weight: 800; }
@@ -1056,14 +1194,16 @@ def render_tomato_prediction_page():
         """,
         unsafe_allow_html=True,
     )
-    st.warning(
-        "ဤမော်ဒယ်သည် PlantVillage ပုံများဖြင့် စမ်းသပ်ထားခြင်းသာဖြစ်ပြီး "
-        "လယ်ကွင်းအခြေအနေတွင် အတည်ပြုမထားပါ။ ရလဒ်ကို အကြိုစစ်ဆေးမှုအဖြစ်သာ သုံးပါ။"
-    )
-    st.info(
-        "ဓာတုဆေး သို့မဟုတ် ကုသမှုကို ဤခန့်မှန်းချက်တစ်ခုတည်းအပေါ် မူတည်၍ မဆုံးဖြတ်ပါနှင့်။ "
-        "ဒေသခံစိုက်ပျိုးရေးပညာရှင်နှင့် အတည်ပြုပါ။"
-    )
+    with st.container(border=True, key="tomato-safety-panel"):
+        st.subheader("အသုံးပြုရာတွင် သတိပြုရန်")
+        st.warning(
+            "ဤမော်ဒယ်သည် PlantVillage ပုံများဖြင့် စမ်းသပ်ထားခြင်းသာဖြစ်ပြီး "
+            "လယ်ကွင်းအခြေအနေတွင် အတည်ပြုမထားပါ။ ရလဒ်ကို အကြိုစစ်ဆေးမှုအဖြစ်သာ သုံးပါ။"
+        )
+        st.info(
+            "ဓာတုဆေး သို့မဟုတ် ကုသမှုကို ဤခန့်မှန်းချက်တစ်ခုတည်းအပေါ် မူတည်၍ မဆုံးဖြတ်ပါနှင့်။ "
+            "ဒေသခံစိုက်ပျိုးရေးပညာရှင်နှင့် အတည်ပြုပါ။"
+        )
 
     model_path = BASE_DIR / "models" / "tomato_disease_model.keras"
     model, model_error = load_cnn_model_from_path(str(model_path))
@@ -1071,14 +1211,17 @@ def render_tomato_prediction_page():
         st.error(f"ခရမ်းချဉ်သီးမော်ဒယ်ကို မဖွင့်နိုင်ပါ: {model_error}")
         return
 
-    uploaded_file = st.file_uploader(
-        "ခရမ်းချဉ်သီးရွက်ပုံ တင်ရန်",
-        type=["jpg", "jpeg", "png"],
-        help="JPG သို့မဟုတ် PNG ဖိုင်ကို ရွေးချယ်ပါ။",
-        key="tomato_leaf_upload",
-    )
+    with st.container(border=True, key="tomato-upload-panel"):
+        st.subheader("ရွက်ပုံတင်ပြီး စစ်ဆေးရန်")
+        uploaded_file = st.file_uploader(
+            "ခရမ်းချဉ်သီးရွက်ပုံ တင်ရန်",
+            type=["jpg", "jpeg", "png"],
+            help="JPG သို့မဟုတ် PNG ဖိုင်ကို ရွေးချယ်ပါ။",
+            key="tomato_leaf_upload",
+        )
+        if uploaded_file is None:
+            st.caption("JPG သို့မဟုတ် PNG ပုံဖိုင်ကို ရွေးချယ်ပါ။")
     if uploaded_file is None:
-        st.info("စစ်ဆေးရန် ခရမ်းချဉ်သီးရွက်ပုံကို တင်ပါ။")
         return
 
     try:
@@ -1103,84 +1246,89 @@ def render_tomato_prediction_page():
         reverse=True,
     )[:3]
 
-    image_col, result_col = st.columns([1, 1], gap="large")
-    with image_col:
-        st.image(specimen_img, caption=uploaded_file.name, width="stretch")
-    with result_col:
-        st.subheader("အများဆုံးဖြစ်နိုင်သည့် အမျိုးအစား")
-        st.metric(
-            "မော်ဒယ်ခန့်မှန်းချက်",
-            TOMATO_DISPLAY_NAMES[predicted_class],
-        )
-        st.metric("မော်ဒယ်ရမှတ်", f"{confidence:.1%}")
-        st.caption("ရမှတ်သည် အာမခံချက်မဟုတ်ဘဲ မော်ဒယ်၏ ခန့်မှန်းဖြစ်နိုင်ခြေကိုသာ ပြသည်။")
+    with st.container(border=True, key="tomato-result-panel"):
+        st.subheader("စစ်ဆေးမှုရလဒ်")
+        image_col, result_col = st.columns([1, 1], gap="large")
+        with image_col:
+            st.image(specimen_img, caption=uploaded_file.name, width="stretch")
+        with result_col:
+            st.subheader("အများဆုံးဖြစ်နိုင်သည့် အမျိုးအစား")
+            st.metric(
+                "မော်ဒယ်ခန့်မှန်းချက်",
+                TOMATO_DISPLAY_NAMES[predicted_class],
+            )
+            st.metric("မော်ဒယ်ရမှတ်", f"{confidence:.1%}")
+            st.caption("ရမှတ်သည် အာမခံချက်မဟုတ်ဘဲ မော်ဒယ်၏ ခန့်မှန်းဖြစ်နိုင်ခြေကိုသာ ပြသည်။")
 
-        with st.container(border=True):
-            st.markdown("#### ရောဂါအလိုက် ဆေးအကြံပြုချက်")
-            chemical_status = guidance["chemical_status"]
-            if chemical_status == "awba":
-                for medicine_name, rate, product_url in guidance["medicines"]:
-                    st.markdown(
-                        f"- **{medicine_name}** — {rate} "
-                        f"([အသေးစိတ်]({product_url}))"
+            with st.container(border=True, key="tomato-medicine-panel"):
+                st.markdown("#### ရောဂါအလိုက် ဆေးအကြံပြုချက်")
+                chemical_status = guidance["chemical_status"]
+                if chemical_status == "awba":
+                    for medicine_name, rate, product_url in guidance["medicines"]:
+                        st.markdown(
+                            f"- **{medicine_name}** — {rate} "
+                            f"([အသေးစိတ်]({product_url}))"
+                        )
+                    st.caption(
+                        f"ရင်းမြစ်: [ခရမ်းချဉ်သီးလမ်းညွှန်]"
+                        f"({TOMATO_AWBA_CROP_GUIDE_URL})"
                     )
-                st.caption(
-                    f"ရင်းမြစ်: [ခရမ်းချဉ်သီးလမ်းညွှန်]"
-                    f"({TOMATO_AWBA_CROP_GUIDE_URL})"
-                )
-                st.warning(
-                    guidance["medicine_note"]
-                    + " ဆေးမဖျန်းမီ ထုတ်ကုန်တစ်ခုချင်းစီ၏ label၊ ရောစပ်ခွင့်နှင့် "
-                    "ရိတ်သိမ်းမီစောင့်ဆိုင်းရမည့်ကာလကို စစ်ဆေးပါ။"
-                )
-            elif chemical_status == "not_verified":
-                st.warning(
-                    "ဤရောဂါအတွက် အတည်ပြုထားသော ဆေးအမည်နှင့် သုံးနှုန်းကို "
-                    "လက်ရှိလမ်းညွှန်တွင် မတွေ့ရသေးပါ။ အတည်မပြုထားသောဆေးကို "
-                    "မသုံးဘဲ ဒေသခံစိုက်ပျိုးရေးပညာရှင်နှင့် စစ်ဆေးပါ။"
-                )
-            elif chemical_status == "viral":
-                st.info(
-                    "ဗိုင်းရပ်စ်ရောဂါကို ကုသပျောက်ကင်းစေသော ပိုးသတ်ဆေး မရှိပါ။"
-                )
-            else:
-                st.success("အပင်ကျန်းမာနေသဖြင့် ဆေးဖျန်းရန် မလိုအပ်ပါ။")
+                    st.warning(
+                        guidance["medicine_note"]
+                        + " ဆေးမဖျန်းမီ ထုတ်ကုန်တစ်ခုချင်းစီ၏ label၊ ရောစပ်ခွင့်နှင့် "
+                        "ရိတ်သိမ်းမီစောင့်ဆိုင်းရမည့်ကာလကို စစ်ဆေးပါ။"
+                    )
+                elif chemical_status == "not_verified":
+                    st.warning(
+                        "ဤရောဂါအတွက် အတည်ပြုထားသော ဆေးအမည်နှင့် သုံးနှုန်းကို "
+                        "လက်ရှိလမ်းညွှန်တွင် မတွေ့ရသေးပါ။ အတည်မပြုထားသောဆေးကို "
+                        "မသုံးဘဲ ဒေသခံစိုက်ပျိုးရေးပညာရှင်နှင့် စစ်ဆေးပါ။"
+                    )
+                elif chemical_status == "viral":
+                    st.info(
+                        "ဗိုင်းရပ်စ်ရောဂါကို ကုသပျောက်ကင်းစေသော ပိုးသတ်ဆေး မရှိပါ။"
+                    )
+                else:
+                    st.success("အပင်ကျန်းမာနေသဖြင့် ဆေးဖျန်းရန် မလိုအပ်ပါ။")
 
-    st.subheader("အခြားဖြစ်နိုင်ခြေများ")
-    st.table(
-        [
-            {
-                "အမျိုးအစား": TOMATO_DISPLAY_NAMES[class_name],
-                "မော်ဒယ်ရမှတ်": f"{probability:.1%}",
-            }
-            for class_name, probability in top_predictions
-        ]
-    )
-
-    st.subheader("ခန့်မှန်းရောဂါအမည်နှင့် စီမံခန့်ခွဲမှု")
-    st.markdown(f"**Disease name:** {guidance['english_name']}")
-    st.markdown("**ဆောင်ရွက်ရန်:**")
-    for action in guidance["actions"]:
-        st.markdown(f"- {action}")
-
-    with st.expander(
-        "Myanma Awba ခရမ်းချဉ်သီးလမ်းညွှန်မှ ရောဂါများအတွက် ဆေးနမူနာများ"
-    ):
-        st.warning(
-            "ဤစာရင်းသည် ကုမ္ပဏီဝက်ဘ်ဆိုက်ရှိ ဆေးနမူနာများသာဖြစ်ပြီး AI ရလဒ်ဖြင့် "
-            "ရောဂါအတည်ပြုခြင်း မဟုတ်ပါ။ Crop guide နှင့် ထုတ်ကုန်စာမျက်နှာတွင် "
-            "နှုန်းထားကွာခြားသည့်နေရာများကို မှတ်သားထားသည်။ အသုံးမပြုမီ လက်ရှိဘူးအညွှန်း၊ "
-            "ခရမ်းချဉ်အတွက် ခွင့်ပြုချက်၊ ရောစပ်ခွင့်နှင့် ရိတ်သိမ်းမီကာလကို စစ်ဆေးပါ။"
+    with st.container(border=True, key="tomato-alternatives-panel"):
+        st.subheader("အခြားဖြစ်နိုင်ခြေများ")
+        st.table(
+            [
+                {
+                    "အမျိုးအစား": TOMATO_DISPLAY_NAMES[class_name],
+                    "မော်ဒယ်ရမှတ်": f"{probability:.1%}",
+                }
+                for class_name, probability in top_predictions
+            ]
         )
-        for example in TOMATO_AWBA_DISEASE_MEDICINE_EXAMPLES:
-            st.markdown(f"**{example['disease']}**")
-            for medicine_name, rate, product_url in example["medicines"]:
-                st.markdown(f"- [{medicine_name}]({product_url}) — {rate}")
-            st.caption(example["note"])
-        st.caption(
-            f"ရင်းမြစ်: [Myanma Awba ခရမ်းချဉ်သီးလမ်းညွှန်]"
-            f"({TOMATO_AWBA_CROP_GUIDE_URL})"
-        )
+
+    with st.container(border=True, key="tomato-management-panel"):
+        st.subheader("ခန့်မှန်းရောဂါအမည်နှင့် စီမံခန့်ခွဲမှု")
+        st.markdown(f"**Disease name:** {guidance['english_name']}")
+        st.markdown("**ဆောင်ရွက်ရန်:**")
+        for action in guidance["actions"]:
+            st.markdown(f"- {action}")
+
+    with st.container(border=True, key="tomato-guide-panel"):
+        with st.expander(
+            "Myanma Awba ခရမ်းချဉ်သီးလမ်းညွှန်မှ ရောဂါများအတွက် ဆေးနမူနာများ"
+        ):
+            st.warning(
+                "ဤစာရင်းသည် ကုမ္ပဏီဝက်ဘ်ဆိုက်ရှိ ဆေးနမူနာများသာဖြစ်ပြီး AI ရလဒ်ဖြင့် "
+                "ရောဂါအတည်ပြုခြင်း မဟုတ်ပါ။ Crop guide နှင့် ထုတ်ကုန်စာမျက်နှာတွင် "
+                "နှုန်းထားကွာခြားသည့်နေရာများကို မှတ်သားထားသည်။ အသုံးမပြုမီ လက်ရှိဘူးအညွှန်း၊ "
+                "ခရမ်းချဉ်အတွက် ခွင့်ပြုချက်၊ ရောစပ်ခွင့်နှင့် ရိတ်သိမ်းမီကာလကို စစ်ဆေးပါ။"
+            )
+            for example in TOMATO_AWBA_DISEASE_MEDICINE_EXAMPLES:
+                st.markdown(f"**{example['disease']}**")
+                for medicine_name, rate, product_url in example["medicines"]:
+                    st.markdown(f"- [{medicine_name}]({product_url}) — {rate}")
+                st.caption(example["note"])
+            st.caption(
+                f"ရင်းမြစ်: [Myanma Awba ခရမ်းချဉ်သီးလမ်းညွှန်]"
+                f"({TOMATO_AWBA_CROP_GUIDE_URL})"
+            )
 
 
 def estimate_application_amounts(predicted_class: str, acres: float) -> tuple[float, float, float, str] | None:
@@ -1218,21 +1366,58 @@ def main():
     crop_choice = st.session_state.get("canopylens_selected_crop")
     if crop_choice not in {"ပြောင်း (Corn)", "ခရမ်းချဉ်သီး (Tomato)"}:
         st.session_state["canopylens_selected_crop"] = None
-        st.subheader("စစ်ဆေးမည့် သီးနှံကို ရွေးချယ်ပါ")
+        st.markdown(
+            """
+            <section class="landing-hero">
+              <div class="landing-hero-grid">
+                <div>
+                  <div class="landing-eyebrow">CANOPYLENS · SMART FARMING</div>
+                  <h1 class="landing-title">စိုက်ခင်းကျန်းမာရေးကို<br>တစ်ချက်ကြည့်ရုံနဲ့ စစ်ဆေးပါ</h1>
+                  <p class="landing-description">
+                    သီးနှံရွေးချယ်ပြီး ရွက်ပုံတင်လိုက်ပါ။ AI ခန့်မှန်းချက်နဲ့
+                    ရောဂါအလိုက် စီမံခန့်ခွဲမှုအကြံပြုချက်တွေကို တစ်နေရာတည်းမှာ ကြည့်နိုင်ပါတယ်။
+                  </p>
+                  <div class="landing-highlights">
+                    <span class="landing-highlight">📷 ရွက်ပုံဖြင့် စစ်ဆေးရန်</span>
+                    <span class="landing-highlight">🌿 ရောဂါအလိုက် လမ်းညွှန်ချက်</span>
+                    <span class="landing-highlight">🌽 ပြောင်း · 🍅 ခရမ်းချဉ်</span>
+                  </div>
+                </div>
+                <div class="landing-hero-visual">
+                  <div class="landing-crop-emojis"><span>🌽</span><span>🍅</span></div>
+                  <div class="landing-visual-label">HEALTHIER CROPS START HERE</div>
+                </div>
+              </div>
+            </section>
+            <div class="crop-section-heading">
+              <div class="crop-section-kicker">စတင်ရန်</div>
+              <div class="crop-section-title">စစ်ဆေးမည့် သီးနှံကို ရွေးချယ်ပါ</div>
+              <p class="crop-section-description">သင့်စိုက်ခင်းနဲ့ ကိုက်ညီတဲ့ သီးနှံကို အောက်မှာ ရွေးပါ။</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         corn_col, tomato_col = st.columns(2, gap="large")
         with corn_col:
-            with st.container(border=True):
+            with st.container(border=True, key="corn-crop-card"):
+                st.markdown("#### 🌽 ပြောင်းဖူး")
                 corn_image_path = BASE_DIR / "cornfield_background.png"
                 if corn_image_path.is_file():
                     st.image(
                         str(corn_image_path),
-                        caption="ပြောင်းဖူး (Corn)",
+                        caption="ပြောင်းဖူးရွက်ရောဂါ စစ်ဆေးခြင်း",
                         width="stretch",
                     )
                 else:
                     st.warning(f"ပြောင်းဖူးပုံ မတွေ့ပါ: {corn_image_path}")
+                st.markdown(
+                    '<p class="crop-card-description">ပြောင်းရွက်ပုံမှ '
+                    'အဖြစ်များသော ရောဂါအမျိုးအစားများကို ခန့်မှန်းပြီး '
+                    'စိုက်ခင်းအတွက် လမ်းညွှန်ချက်များ ကြည့်ပါ။</p>',
+                    unsafe_allow_html=True,
+                )
                 st.button(
-                    "ပြောင်းဖူးကို ရွေးချယ်ရန်",
+                    "ပြောင်းဖူးကို စစ်ဆေးရန်  →",
                     key="select_corn_crop",
                     use_container_width=True,
                     on_click=select_crop,
@@ -1240,18 +1425,25 @@ def main():
                 )
 
         with tomato_col:
-            with st.container(border=True):
+            with st.container(border=True, key="tomato-crop-card"):
+                st.markdown("#### 🍅 ခရမ်းချဉ်သီး")
                 tomato_image_path = BASE_DIR / "Tomato.jfif"
                 if tomato_image_path.is_file():
                     st.image(
                         str(tomato_image_path),
-                        caption="ခရမ်းချဉ်သီး (Tomato)",
+                        caption="ခရမ်းချဉ်သီးရွက်ရောဂါ စစ်ဆေးခြင်း",
                         width="stretch",
                     )
                 else:
                     st.warning(f"ခရမ်းချဉ်သီးပုံ မတွေ့ပါ: {tomato_image_path}")
+                st.markdown(
+                    '<p class="crop-card-description">ခရမ်းချဉ်သီးရွက်ပုံကို '
+                    'တင်ပြီး ခန့်မှန်းရောဂါနဲ့ သက်ဆိုင်ရာ ဆေး/စီမံခန့်ခွဲမှု '
+                    'အကြံပြုချက်များကို ကြည့်ပါ။</p>',
+                    unsafe_allow_html=True,
+                )
                 st.button(
-                    "ခရမ်းချဉ်သီးကို ရွေးချယ်ရန်",
+                    "ခရမ်းချဉ်သီးကို စစ်ဆေးရန်  →",
                     key="select_tomato_crop",
                     use_container_width=True,
                     on_click=select_crop,
