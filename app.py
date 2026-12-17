@@ -607,8 +607,8 @@ def inject_custom_css():
         .landing-hero::before { width: 360px; height: 360px; right: 3%; top: -190px; }
         .landing-hero::after { width: 290px; height: 290px; right: 8%; bottom: -205px; }
         .landing-hero-grid {
-            display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(210px, .65fr);
-            align-items: center; gap: 30px;
+            display: grid; grid-template-columns: minmax(0, 1fr);
+            align-items: center;
         }
         .landing-eyebrow {
             display: inline-flex; align-items: center; gap: 8px;
@@ -665,12 +665,12 @@ def inject_custom_css():
         .crop-section-description { color: #52645A; font-size: 14px; margin: 7px 0 0; }
         .st-key-corn-crop-card [data-testid="stImage"] img,
         .st-key-tomato-crop-card [data-testid="stImage"] img {
-            height: clamp(155px, 24vh, 220px);
+            height: clamp(140px, 22vh, 190px);
             object-fit: cover;
             border-radius: 16px;
         }
         .st-key-corn-crop-card, .st-key-tomato-crop-card {
-            max-width: 900px; margin: 0 auto 18px;
+            margin: 0 0 18px;
             background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(247,251,246,.96));
             border: 1px solid rgba(32,82,54,.16); border-radius: 24px;
             box-shadow: 0 12px 32px rgba(28,66,44,.10);
@@ -1410,10 +1410,6 @@ def main():
                     <span class="landing-highlight">🌽 ပြောင်း · 🍅 ခရမ်းချဉ်</span>
                   </div>
                 </div>
-                <div class="landing-hero-visual">
-                  <div class="landing-crop-emojis"><span>🌽</span><span>🍅</span></div>
-                  <div class="landing-visual-label">HEALTHIER CROPS START HERE</div>
-                </div>
               </div>
             </section>
             <div class="crop-section-heading">
@@ -1424,55 +1420,58 @@ def main():
             """,
             unsafe_allow_html=True,
         )
-        with st.container(border=True, key="corn-crop-card"):
-            st.markdown("#### 🌽 ပြောင်းဖူး")
-            corn_image_path = BASE_DIR / "cornfield_background.png"
-            if corn_image_path.is_file():
-                st.image(
-                    str(corn_image_path),
-                    caption="ပြောင်းဖူးရွက်ရောဂါ စစ်ဆေးခြင်း",
-                    width="stretch",
+        corn_col, tomato_col = st.columns(2, gap="large")
+        with corn_col:
+            with st.container(border=True, key="corn-crop-card"):
+                st.markdown("#### 🌽 ပြောင်းဖူး")
+                corn_image_path = BASE_DIR / "cornfield_background.png"
+                if corn_image_path.is_file():
+                    st.image(
+                        str(corn_image_path),
+                        caption="ပြောင်းဖူးရွက်ရောဂါ စစ်ဆေးခြင်း",
+                        width="stretch",
+                    )
+                else:
+                    st.warning(f"ပြောင်းဖူးပုံ မတွေ့ပါ: {corn_image_path}")
+                st.markdown(
+                    '<p class="crop-card-description">ပြောင်းရွက်ပုံမှ '
+                    'အဖြစ်များသော ရောဂါအမျိုးအစားများကို ခန့်မှန်းပြီး '
+                    'စိုက်ခင်းအတွက် လမ်းညွှန်ချက်များ ကြည့်ပါ။</p>',
+                    unsafe_allow_html=True,
                 )
-            else:
-                st.warning(f"ပြောင်းဖူးပုံ မတွေ့ပါ: {corn_image_path}")
-            st.markdown(
-                '<p class="crop-card-description">ပြောင်းရွက်ပုံမှ '
-                'အဖြစ်များသော ရောဂါအမျိုးအစားများကို ခန့်မှန်းပြီး '
-                'စိုက်ခင်းအတွက် လမ်းညွှန်ချက်များ ကြည့်ပါ။</p>',
-                unsafe_allow_html=True,
-            )
-            st.button(
-                "ပြောင်းဖူးကို စစ်ဆေးရန်  →",
-                key="select_corn_crop",
-                use_container_width=True,
-                on_click=select_crop,
-                args=("ပြောင်း (Corn)",),
-            )
+                st.button(
+                    "ပြောင်းဖူးကို စစ်ဆေးရန်  →",
+                    key="select_corn_crop",
+                    use_container_width=True,
+                    on_click=select_crop,
+                    args=("ပြောင်း (Corn)",),
+                )
 
-        with st.container(border=True, key="tomato-crop-card"):
-            st.markdown("#### 🍅 ခရမ်းချဉ်သီး")
-            tomato_image_path = BASE_DIR / "Tomato.jfif"
-            if tomato_image_path.is_file():
-                st.image(
-                    str(tomato_image_path),
-                    caption="ခရမ်းချဉ်သီးရွက်ရောဂါ စစ်ဆေးခြင်း",
-                    width="stretch",
+        with tomato_col:
+            with st.container(border=True, key="tomato-crop-card"):
+                st.markdown("#### 🍅 ခရမ်းချဉ်သီး")
+                tomato_image_path = BASE_DIR / "Tomato.jfif"
+                if tomato_image_path.is_file():
+                    st.image(
+                        str(tomato_image_path),
+                        caption="ခရမ်းချဉ်သီးရွက်ရောဂါ စစ်ဆေးခြင်း",
+                        width="stretch",
+                    )
+                else:
+                    st.warning(f"ခရမ်းချဉ်သီးပုံ မတွေ့ပါ: {tomato_image_path}")
+                st.markdown(
+                    '<p class="crop-card-description">ခရမ်းချဉ်သီးရွက်ပုံကို '
+                    'တင်ပြီး ခန့်မှန်းရောဂါနဲ့ သက်ဆိုင်ရာ ဆေး/စီမံခန့်ခွဲမှု '
+                    'အကြံပြုချက်များကို ကြည့်ပါ။</p>',
+                    unsafe_allow_html=True,
                 )
-            else:
-                st.warning(f"ခရမ်းချဉ်သီးပုံ မတွေ့ပါ: {tomato_image_path}")
-            st.markdown(
-                '<p class="crop-card-description">ခရမ်းချဉ်သီးရွက်ပုံကို '
-                'တင်ပြီး ခန့်မှန်းရောဂါနဲ့ သက်ဆိုင်ရာ ဆေး/စီမံခန့်ခွဲမှု '
-                'အကြံပြုချက်များကို ကြည့်ပါ။</p>',
-                unsafe_allow_html=True,
-            )
-            st.button(
-                "ခရမ်းချဉ်သီးကို စစ်ဆေးရန်  →",
-                key="select_tomato_crop",
-                use_container_width=True,
-                on_click=select_crop,
-                args=("ခရမ်းချဉ်သီး (Tomato)",),
-            )
+                st.button(
+                    "ခရမ်းချဉ်သီးကို စစ်ဆေးရန်  →",
+                    key="select_tomato_crop",
+                    use_container_width=True,
+                    on_click=select_crop,
+                    args=("ခရမ်းချဉ်သီး (Tomato)",),
+                )
         st.stop()
 
     if crop_choice == "ခရမ်းချဉ်သီး (Tomato)":
