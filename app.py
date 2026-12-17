@@ -651,39 +651,48 @@ def inject_custom_css():
             color: #D7F5E3; font-size: 11px; font-weight: 700;
             letter-spacing: 1.7px; text-align: center;
         }
-        .crop-section-heading { margin: 0 auto 12px; text-align: center; }
+        .crop-section-heading { margin: 0 auto 18px; text-align: center; }
         .crop-section-kicker {
-            color: #39734A; font-size: 11px; font-weight: 800;
-            letter-spacing: 2px; margin-bottom: 5px;
+            display: inline-block; color: #286744; font-size: 11px; font-weight: 800;
+            letter-spacing: 1.8px; margin-bottom: 8px; padding: 7px 12px;
+            border: 1px solid rgba(40,103,68,.16); border-radius: 999px;
+            background: rgba(232,246,235,.9);
         }
         .crop-section-title {
             color: #173C2B; font-family: 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif;
             font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; line-height: 1.4;
         }
-        .crop-section-description { color: #52645A; font-size: 14px; margin: 4px 0 0; }
+        .crop-section-description { color: #52645A; font-size: 14px; margin: 7px 0 0; }
         .st-key-corn-crop-card [data-testid="stImage"] img,
         .st-key-tomato-crop-card [data-testid="stImage"] img {
-            height: clamp(105px, 16vh, 145px);
+            height: clamp(155px, 24vh, 220px);
             object-fit: cover;
+            border-radius: 16px;
         }
         .st-key-corn-crop-card, .st-key-tomato-crop-card {
-            background: rgba(255,255,255,.94); border: 1px solid rgba(32,82,54,.16);
-            border-radius: 22px; box-shadow: 0 10px 28px rgba(28,66,44,.09);
+            max-width: 900px; margin: 0 auto 18px;
+            background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(247,251,246,.96));
+            border: 1px solid rgba(32,82,54,.16); border-radius: 24px;
+            box-shadow: 0 12px 32px rgba(28,66,44,.10);
             transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
         }
         .st-key-corn-crop-card:hover, .st-key-tomato-crop-card:hover {
-            border-color: rgba(33,112,71,.45); box-shadow: 0 17px 36px rgba(28,66,44,.15);
-            transform: translateY(-4px);
+            border-color: rgba(33,112,71,.42); box-shadow: 0 17px 38px rgba(28,66,44,.15);
+            transform: translateY(-3px);
+        }
+        .st-key-corn-crop-card h4, .st-key-tomato-crop-card h4 {
+            color: #173C2B; font-family: 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif;
+            font-size: 22px; margin: 3px 0 10px;
         }
         .crop-card-description {
-            color: #53665A; font-size: 13px; line-height: 1.8;
-            margin: 4px 0 8px; min-height: 0;
+            color: #53665A; font-size: 14px; line-height: 1.85;
+            margin: 8px 0 12px; min-height: 0;
         }
         .st-key-corn-crop-card [data-testid="stButton"] > button,
         .st-key-tomato-crop-card [data-testid="stButton"] > button {
             background: linear-gradient(115deg, #17633F, #258653);
-            border: 0 !important; border-radius: 12px; color: #FFFFFF !important;
-            font-weight: 700; min-height: 40px;
+            border: 0 !important; border-radius: 14px; color: #FFFFFF !important;
+            font-weight: 700; min-height: 46px;
             transition: transform .16s ease, box-shadow .16s ease;
         }
         .st-key-corn-crop-card [data-testid="stButton"] > button:hover,
@@ -1415,58 +1424,55 @@ def main():
             """,
             unsafe_allow_html=True,
         )
-        corn_col, tomato_col = st.columns(2, gap="large")
-        with corn_col:
-            with st.container(border=True, key="corn-crop-card"):
-                st.markdown("#### 🌽 ပြောင်းဖူး")
-                corn_image_path = BASE_DIR / "cornfield_background.png"
-                if corn_image_path.is_file():
-                    st.image(
-                        str(corn_image_path),
-                        caption="ပြောင်းဖူးရွက်ရောဂါ စစ်ဆေးခြင်း",
-                        width="stretch",
-                    )
-                else:
-                    st.warning(f"ပြောင်းဖူးပုံ မတွေ့ပါ: {corn_image_path}")
-                st.markdown(
-                    '<p class="crop-card-description">ပြောင်းရွက်ပုံမှ '
-                    'အဖြစ်များသော ရောဂါအမျိုးအစားများကို ခန့်မှန်းပြီး '
-                    'စိုက်ခင်းအတွက် လမ်းညွှန်ချက်များ ကြည့်ပါ။</p>',
-                    unsafe_allow_html=True,
+        with st.container(border=True, key="corn-crop-card"):
+            st.markdown("#### 🌽 ပြောင်းဖူး")
+            corn_image_path = BASE_DIR / "cornfield_background.png"
+            if corn_image_path.is_file():
+                st.image(
+                    str(corn_image_path),
+                    caption="ပြောင်းဖူးရွက်ရောဂါ စစ်ဆေးခြင်း",
+                    width="stretch",
                 )
-                st.button(
-                    "ပြောင်းဖူးကို စစ်ဆေးရန်  →",
-                    key="select_corn_crop",
-                    use_container_width=True,
-                    on_click=select_crop,
-                    args=("ပြောင်း (Corn)",),
-                )
+            else:
+                st.warning(f"ပြောင်းဖူးပုံ မတွေ့ပါ: {corn_image_path}")
+            st.markdown(
+                '<p class="crop-card-description">ပြောင်းရွက်ပုံမှ '
+                'အဖြစ်များသော ရောဂါအမျိုးအစားများကို ခန့်မှန်းပြီး '
+                'စိုက်ခင်းအတွက် လမ်းညွှန်ချက်များ ကြည့်ပါ။</p>',
+                unsafe_allow_html=True,
+            )
+            st.button(
+                "ပြောင်းဖူးကို စစ်ဆေးရန်  →",
+                key="select_corn_crop",
+                use_container_width=True,
+                on_click=select_crop,
+                args=("ပြောင်း (Corn)",),
+            )
 
-        with tomato_col:
-            with st.container(border=True, key="tomato-crop-card"):
-                st.markdown("#### 🍅 ခရမ်းချဉ်သီး")
-                tomato_image_path = BASE_DIR / "Tomato.jfif"
-                if tomato_image_path.is_file():
-                    st.image(
-                        str(tomato_image_path),
-                        caption="ခရမ်းချဉ်သီးရွက်ရောဂါ စစ်ဆေးခြင်း",
-                        width="stretch",
-                    )
-                else:
-                    st.warning(f"ခရမ်းချဉ်သီးပုံ မတွေ့ပါ: {tomato_image_path}")
-                st.markdown(
-                    '<p class="crop-card-description">ခရမ်းချဉ်သီးရွက်ပုံကို '
-                    'တင်ပြီး ခန့်မှန်းရောဂါနဲ့ သက်ဆိုင်ရာ ဆေး/စီမံခန့်ခွဲမှု '
-                    'အကြံပြုချက်များကို ကြည့်ပါ။</p>',
-                    unsafe_allow_html=True,
+        with st.container(border=True, key="tomato-crop-card"):
+            st.markdown("#### 🍅 ခရမ်းချဉ်သီး")
+            tomato_image_path = BASE_DIR / "Tomato.jfif"
+            if tomato_image_path.is_file():
+                st.image(
+                    str(tomato_image_path),
+                    caption="ခရမ်းချဉ်သီးရွက်ရောဂါ စစ်ဆေးခြင်း",
+                    width="stretch",
                 )
-                st.button(
-                    "ခရမ်းချဉ်သီးကို စစ်ဆေးရန်  →",
-                    key="select_tomato_crop",
-                    use_container_width=True,
-                    on_click=select_crop,
-                    args=("ခရမ်းချဉ်သီး (Tomato)",),
-                )
+            else:
+                st.warning(f"ခရမ်းချဉ်သီးပုံ မတွေ့ပါ: {tomato_image_path}")
+            st.markdown(
+                '<p class="crop-card-description">ခရမ်းချဉ်သီးရွက်ပုံကို '
+                'တင်ပြီး ခန့်မှန်းရောဂါနဲ့ သက်ဆိုင်ရာ ဆေး/စီမံခန့်ခွဲမှု '
+                'အကြံပြုချက်များကို ကြည့်ပါ။</p>',
+                unsafe_allow_html=True,
+            )
+            st.button(
+                "ခရမ်းချဉ်သီးကို စစ်ဆေးရန်  →",
+                key="select_tomato_crop",
+                use_container_width=True,
+                on_click=select_crop,
+                args=("ခရမ်းချဉ်သီး (Tomato)",),
+            )
         st.stop()
 
     if crop_choice == "ခရမ်းချဉ်သီး (Tomato)":
