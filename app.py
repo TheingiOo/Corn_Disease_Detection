@@ -626,8 +626,9 @@ def inject_custom_css():
             color: #FFFFFF !important; font-size: clamp(25px, 2.8vw, 36px) !important;
         }
         .landing-description {
-            color: #E1F0E7; font-size: 14px; line-height: 1.65;
-            margin: 0; max-width: 720px;
+            color: #E1F0E7; font-size: 14px; line-height: 1.9;
+            margin: 0; width: 100%; max-width: none;
+            text-align: justify; text-align-last: start;
         }
         .landing-highlights {
             display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px;
