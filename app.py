@@ -569,6 +569,7 @@ def inject_custom_css():
         }
         [data-testid="stHeader"] { background: rgba(0,0,0,0); }
         .block-container { max-width: 1450px; padding-top: 1.5rem; padding-bottom: 3rem; }
+        .block-container:has(.landing-hero) { padding-top: .5rem; padding-bottom: .5rem; }
         .hero-banner {
             position: relative; overflow: hidden; min-height: 190px;
             border: 1px solid rgba(39, 92, 57, .20); border-radius: 22px;
@@ -597,7 +598,7 @@ def inject_custom_css():
                 radial-gradient(circle at 78% 32%, rgba(119,203,151,.24), transparent 25%),
                 linear-gradient(120deg, #102F25 0%, #174A36 57%, #236447 100%);
             box-shadow: 0 22px 55px rgba(19, 62, 42, .22);
-            margin: 12px 0 34px; padding: clamp(28px, 5vw, 58px);
+            margin: 4px 0 16px; padding: clamp(18px, 2.3vw, 30px);
         }
         .landing-hero::before, .landing-hero::after {
             content: ""; position: absolute; z-index: -1; border-radius: 50%;
@@ -618,48 +619,53 @@ def inject_custom_css():
         }
         .landing-title {
             color: #FFFFFF; font-family: 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif;
-            font-size: clamp(28px, 3.5vw, 46px); font-weight: 700;
-            line-height: 1.55; margin: 20px 0 12px;
+            font-size: clamp(25px, 2.8vw, 36px); font-weight: 700;
+            line-height: 1.35; margin: 9px 0 6px;
         }
         .landing-hero .landing-title {
-            color: #FFFFFF !important; font-size: clamp(28px, 3.5vw, 46px) !important;
+            color: #FFFFFF !important; font-size: clamp(25px, 2.8vw, 36px) !important;
         }
         .landing-description {
-            color: #E1F0E7; font-size: 15px; line-height: 1.9;
+            color: #E1F0E7; font-size: 14px; line-height: 1.65;
             margin: 0; max-width: 720px;
         }
         .landing-highlights {
-            display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px;
+            display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px;
         }
         .landing-highlight {
             border: 1px solid rgba(255,255,255,.16); border-radius: 999px;
             background: rgba(255,255,255,.08); color: #F1F8F3;
-            font-size: 12px; padding: 8px 12px;
+            font-size: 11px; padding: 6px 10px;
         }
         .landing-hero-visual {
-            display: grid; justify-items: center; gap: 15px; padding: 20px 8px;
+            display: grid; justify-items: center; gap: 8px; padding: 8px 4px;
         }
         .landing-crop-emojis {
             align-items: center; background: rgba(255,255,255,.10);
             border: 1px solid rgba(255,255,255,.16); border-radius: 28px;
             box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 15px 35px rgba(0,0,0,.12);
-            display: flex; font-size: clamp(48px, 6vw, 74px); gap: 12px;
-            justify-content: center; min-height: 150px; width: min(100%, 240px);
+            display: flex; font-size: clamp(42px, 5vw, 60px); gap: 12px;
+            justify-content: center; min-height: 100px; width: min(100%, 240px);
         }
         .landing-visual-label {
             color: #D7F5E3; font-size: 11px; font-weight: 700;
             letter-spacing: 1.7px; text-align: center;
         }
-        .crop-section-heading { margin: 0 auto 20px; text-align: center; }
+        .crop-section-heading { margin: 0 auto 12px; text-align: center; }
         .crop-section-kicker {
             color: #39734A; font-size: 11px; font-weight: 800;
             letter-spacing: 2px; margin-bottom: 5px;
         }
         .crop-section-title {
             color: #173C2B; font-family: 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif;
-            font-size: clamp(21px, 2.5vw, 29px); font-weight: 700; line-height: 1.5;
+            font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; line-height: 1.4;
         }
         .crop-section-description { color: #52645A; font-size: 14px; margin: 4px 0 0; }
+        .st-key-corn-crop-card [data-testid="stImage"] img,
+        .st-key-tomato-crop-card [data-testid="stImage"] img {
+            height: clamp(105px, 16vh, 145px);
+            object-fit: cover;
+        }
         .st-key-corn-crop-card, .st-key-tomato-crop-card {
             background: rgba(255,255,255,.94); border: 1px solid rgba(32,82,54,.16);
             border-radius: 22px; box-shadow: 0 10px 28px rgba(28,66,44,.09);
@@ -671,13 +677,13 @@ def inject_custom_css():
         }
         .crop-card-description {
             color: #53665A; font-size: 13px; line-height: 1.8;
-            margin: 8px 0 16px; min-height: 48px;
+            margin: 4px 0 8px; min-height: 0;
         }
         .st-key-corn-crop-card [data-testid="stButton"] > button,
         .st-key-tomato-crop-card [data-testid="stButton"] > button {
             background: linear-gradient(115deg, #17633F, #258653);
             border: 0 !important; border-radius: 12px; color: #FFFFFF !important;
-            font-weight: 700; min-height: 46px;
+            font-weight: 700; min-height: 40px;
             transition: transform .16s ease, box-shadow .16s ease;
         }
         .st-key-corn-crop-card [data-testid="stButton"] > button:hover,
@@ -725,10 +731,10 @@ def inject_custom_css():
             .hero-copy .cl-headline { font-size: clamp(9px, 2.5vw, 18px); letter-spacing: -.7px; }
             .hero-kicker { font-size: 9px; letter-spacing: 1px; }
             .hero-subtitle { font-size: 12px; }
-            .landing-hero { border-radius: 22px; margin-bottom: 26px; padding: 27px 22px; }
+            .landing-hero { border-radius: 22px; margin: 4px 0 16px; padding: 18px 16px; }
             .landing-hero-grid { grid-template-columns: 1fr; gap: 4px; }
             .landing-hero .landing-title {
-                font-size: clamp(25px, 7vw, 34px) !important; margin-top: 16px;
+                font-size: clamp(23px, 6vw, 30px) !important; margin: 8px 0 6px;
             }
             .landing-description { font-size: 13px !important; }
             .landing-hero-visual { display: none; }
@@ -1205,12 +1211,6 @@ def render_tomato_prediction_page():
             "ဒေသခံစိုက်ပျိုးရေးပညာရှင်နှင့် အတည်ပြုပါ။"
         )
 
-    model_path = BASE_DIR / "models" / "tomato_disease_model.keras"
-    model, model_error = load_cnn_model_from_path(str(model_path))
-    if model is None:
-        st.error(f"ခရမ်းချဉ်သီးမော်ဒယ်ကို မဖွင့်နိုင်ပါ: {model_error}")
-        return
-
     with st.container(border=True, key="tomato-upload-panel"):
         st.subheader("ရွက်ပုံတင်ပြီး စစ်ဆေးရန်")
         uploaded_file = st.file_uploader(
@@ -1221,7 +1221,25 @@ def render_tomato_prediction_page():
         )
         if uploaded_file is None:
             st.caption("JPG သို့မဟုတ် PNG ပုံဖိုင်ကို ရွေးချယ်ပါ။")
+        run_col1, run_col2, run_col3 = st.columns([1, 2, 1])
+        with run_col2:
+            check_clicked = st.button(
+                "🔍 စစ်ဆေးရန်",
+                key="check_tomato_image",
+                type="primary",
+                use_container_width=True,
+            )
+
+    if not check_clicked:
+        return
     if uploaded_file is None:
+        st.warning("စစ်ဆေးရန် ခရမ်းချဉ်သီးရွက်ပုံကို ဦးစွာ တင်ပေးပါ။")
+        return
+
+    model_path = BASE_DIR / "models" / "tomato_disease_model.keras"
+    model, model_error = load_cnn_model_from_path(str(model_path))
+    if model is None:
+        st.error(f"ခရမ်းချဉ်သီးမော်ဒယ်ကို မဖွင့်နိုင်ပါ: {model_error}")
         return
 
     try:
