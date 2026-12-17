@@ -552,7 +552,7 @@ def inject_custom_css():
         }
 
         html, body, [class*="css"] {
-            font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif !important;
+            font-family: 'Pyidaungsu', 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif !important;
             color: var(--text-main);
         }
 
@@ -618,9 +618,9 @@ def inject_custom_css():
             padding: 8px 13px;
         }
         .landing-title {
-            color: #FFFFFF; font-family: 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif;
+            color: #FFFFFF; font-family: 'Pyidaungsu', 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif;
             font-size: clamp(25px, 2.8vw, 36px); font-weight: 700;
-            line-height: 1.35; margin: 9px 0 6px;
+            line-height: 1.35; margin: 9px 0 6px; white-space: nowrap;
         }
         .landing-hero .landing-title {
             color: #FFFFFF !important; font-size: clamp(25px, 2.8vw, 36px) !important;
@@ -660,7 +660,7 @@ def inject_custom_css():
             background: rgba(232,246,235,.9);
         }
         .crop-section-title {
-            color: #173C2B; font-family: 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif;
+            color: #173C2B; font-family: 'Pyidaungsu', 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif;
             font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; line-height: 1.4;
         }
         .crop-section-description { color: #52645A; font-size: 14px; margin: 7px 0 0; }
@@ -682,7 +682,7 @@ def inject_custom_css():
             transform: translateY(-3px);
         }
         .st-key-corn-crop-card h4, .st-key-tomato-crop-card h4 {
-            color: #173C2B; font-family: 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif;
+            color: #173C2B; font-family: 'Pyidaungsu', 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif;
             font-size: 22px; margin: 3px 0 10px;
         }
         .crop-card-description {
@@ -733,7 +733,7 @@ def inject_custom_css():
         .st-key-tomato-management-panel h3,
         .st-key-tomato-guide-panel h3 {
             color: #17432F !important;
-            font-family: 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif !important;
+            font-family: 'Pyidaungsu', 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif !important;
         }
         @media (max-width: 700px) {
             .hero-banner { min-height: 150px; background-position: 62% center; }
@@ -744,7 +744,7 @@ def inject_custom_css():
             .landing-hero { border-radius: 22px; margin: 4px 0 16px; padding: 18px 16px; }
             .landing-hero-grid { grid-template-columns: 1fr; gap: 4px; }
             .landing-hero .landing-title {
-                font-size: clamp(23px, 6vw, 30px) !important; margin: 8px 0 6px;
+                font-size: clamp(10px, 3vw, 21px) !important; margin: 8px 0 6px;
             }
             .landing-description { font-size: 13px !important; }
             .landing-hero-visual { display: none; }
@@ -931,7 +931,7 @@ def inject_custom_css():
         }
 
         .cl-headline {
-            font-family: 'Fraunces', 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif !important;
+            font-family: 'Pyidaungsu', 'Fraunces', 'Noto Serif Myanmar', 'Noto Sans Myanmar', serif !important;
             font-size: 28px;
             font-weight: 700;
             line-height: 1.3;
@@ -1400,7 +1400,7 @@ def main():
               <div class="landing-hero-grid">
                 <div>
                   <div class="landing-eyebrow">CANOPYLENS · SMART FARMING</div>
-                  <h1 class="landing-title">စိုက်ခင်းကျန်းမာရေးကို<br>တစ်ချက်ကြည့်ရုံနဲ့ စစ်ဆေးပါ</h1>
+                  <h1 class="landing-title">စိုက်ခင်းကျန်းမာရေးကို တစ်ချက်ကြည့်ရုံနဲ့ စစ်ဆေးပါ</h1>
                   <p class="landing-description">
                     သီးနှံရွေးချယ်ပြီး ရွက်ပုံတင်လိုက်ပါ။ AI ခန့်မှန်းချက်နဲ့
                     ရောဂါအလိုက် စီမံခန့်ခွဲမှုအကြံပြုချက်တွေကို တစ်နေရာတည်းမှာ ကြည့်နိုင်ပါတယ်။
